@@ -52,13 +52,14 @@ def _require(condition: bool, message: str) -> None:
 
 
 def _quote_unit_evidence(native_unit: object, contract_size: object) -> dict | None:
-    """Bind currency-only metadata to the explicit BR ten-barrel specification."""
+    """Bind supported ISS metadata to the explicit BR ten-barrel specification."""
     if native_unit == UNIT_TEXT:
         return None  # Preserve the legacy explicit-unit record and evidence bytes.
-    _require(native_unit == "USD" and type(contract_size) is int and contract_size == 10,
+    _require(native_unit in ("USD", "В USD за 1 баррель")
+             and type(contract_size) is int and contract_size == 10,
              "unproven Brent quote unit")
     return {"schema_version": "moex_brent_quote_unit.v1", "asset_code": "BR",
-            "native_unit": "USD", "quote_currency": "USD", "price_unit": "USD/barrel",
+            "native_unit": native_unit, "quote_currency": "USD", "price_unit": "USD/barrel",
             "contract_size_barrels": 10, "parameter_source_url": BR_PARAMETER_SOURCE}
 
 

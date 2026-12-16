@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 from . import rosstat_https as transport
+from . import rosstat_cpi_pdf as pdf
 from . import rosstat_cpi_factual as weekly
 from . import rosstat_cpi_vintages as vintages
 from . import rosstat_weekly_cpi as document
@@ -61,6 +62,15 @@ def select(raw, *, now):
         raise ValueError('invalid monthly archive body')
     parser = _Index(); parser.feed(raw.decode('utf-8-sig')); parser.close()
     titles = [n for n in parser.nodes if 'toggle-card__title' in n['classes'] and weekly._text(n) == TITLE]
+    if not titles:
+        def month_end(label):
+            month = _month(label)
+            return month.replace(day=monthrange(month.year, month.month)[1])
+
+        issue = weekly._dated_release(parser, 'Об индексе потребительских цен', month_end, now)
+        month = _month(issue['archive_period_label'])
+        _age(month, now)
+        return {**issue, 'observation_month': month.strftime('%Y-%m')}
     if len(titles) != 1: raise ValueError('one monthly archive required')
     sections = [n for n in titles[0]['ancestors'] if 'toggle-card' in n['classes']]
     if not sections: raise ValueError('monthly archive scope absent')
@@ -112,31 +122,49 @@ class _Document(document.Document):
         if tag == 'table' and not self.ignored and self.table_stack: self.table_stack.pop()
 
 
-def parse(raw, *, received_at):
+def parse(raw, *, received_at, source_url=''):
     if not isinstance(raw, bytes) or not 0 < len(raw) <= transport.MAX_BYTES:
         raise ValueError('invalid monthly document')
-    doc = _Document(); doc.feed(raw.decode('utf-8-sig')); doc.close()
-    if len(doc.titles) != 1: raise ValueError('one monthly title required')
-    prefix = 'Об индексе потребительских цен '
-    if not doc.titles[0].startswith(prefix): raise ValueError('monthly title identity mismatch')
-    month = _month(doc.titles[0][len(prefix):]); end = _age(month, received_at)
+    is_pdf = source_url.endswith('.pdf')
+    if is_pdf:
+        text, printed = pdf.first_page(raw, source_url, document._utc(received_at), document.MONTHS)
+        label, paragraph, header, total = pdf.monthly_fields(text)
+        month = _month(label)
+        end = _age(month, received_at)
+        if end > printed:
+            raise ValueError('monthly PDF observation after publication')
+    else:
+        doc = _Document(); doc.feed(raw.decode('utf-8-sig')); doc.close()
+        if len(doc.titles) != 1: raise ValueError('one monthly title required')
+        prefix = 'Об индексе потребительских цен '
+        if not doc.titles[0].startswith(prefix): raise ValueError('monthly title identity mismatch')
+        month = _month(doc.titles[0][len(prefix):]); end = _age(month, received_at)
     m, y = month.month, month.year
     previous_month, previous_year = (12, y - 1) if m == 1 else (m - 1, y)
     headings = [f'{DATIVE[previous_month-1]} {previous_year} г.', f'декабрю {y-1} г.', f'{DATIVE[m-1]} {y-1} г.']
     base_count = 2 if m in (1, 12) else 3
     expected_headers = [headings[0], headings[2]] if m == 1 else headings[:base_count]
-    tables = [table for table in doc.tables if any(r and r[0] == 'Индекс потребительских цен' for r in table)]
-    if len(tables) != 1: raise ValueError('one total CPI table required')
-    rows = [r for r in tables[0] if r and r[0] == 'Индекс потребительских цен']
-    first = [r for r in tables[0] if len(r) >= 2 and r[1] == f'{NOMINATIVE[m-1].capitalize()} {y} г. к']
-    column_rows = [r for r in tables[0] if r[:base_count] == expected_headers]
-    if len(rows) != 1 or len(first) != 1 or len(column_rows) != 1 or len(rows[0]) != (5 if m == 1 else 7 if m == 12 else 9):
-        raise ValueError('monthly CPI table identity/bases unsupported')
-    values = rows[0][1:1+base_count]
+    if is_pdf:
+        bases = ' '.join(expected_headers)
+        if (not header.startswith(f'{NOMINATIVE[m-1].capitalize()} {y} г. к ')
+                or header.count(bases) != 1 or len(total) != (4 if m == 1 else 6 if m == 12 else 8)):
+            raise ValueError('monthly PDF table bases or width unsupported')
+        values = total[:base_count]
+        paragraphs = [paragraph]
+    else:
+        tables = [table for table in doc.tables if any(r and r[0] == 'Индекс потребительских цен' for r in table)]
+        if len(tables) != 1: raise ValueError('one total CPI table required')
+        rows = [r for r in tables[0] if r and r[0] == 'Индекс потребительских цен']
+        first = [r for r in tables[0] if len(r) >= 2 and r[1] == f'{NOMINATIVE[m-1].capitalize()} {y} г. к']
+        column_rows = [r for r in tables[0] if r[:base_count] == expected_headers]
+        if len(rows) != 1 or len(first) != 1 or len(column_rows) != 1 or len(rows[0]) != (5 if m == 1 else 7 if m == 12 else 9):
+            raise ValueError('monthly CPI table identity/bases unsupported')
+        values = rows[0][1:1+base_count]
+        paragraphs = doc.paragraphs
     if any(not re.fullmatch(r'\d{1,3},\d{2}', v) for v in values): raise ValueError('monthly printed precision unsupported')
     numbers = [Decimal(v.replace(',', '.')) for v in values]
     if any(v <= 0 for v in numbers): raise ValueError('nonpositive monthly index')
-    candidates = [p for p in doc.paragraphs if ('индекс потребительских цен' in p.lower()) and
+    candidates = [p for p in paragraphs if ('индекс потребительских цен' in p.lower()) and
         (p.startswith(f'Индекс потребительских цен в {LOCATIVE[m-1]} {y} г.') or p.startswith(f'В {LOCATIVE[m-1]} {y} г.'))]
     if len(candidates) != 1: raise ValueError('one monthly CPI summary required')
     summary = candidates[0].split('(в ', 1)[0]
@@ -164,15 +192,16 @@ def _replay(refs, *, now):
     receipt, raw = weekly._receipt(refs['document_manifest_path'], refs['document_manifest_sha256'], now=now, expected_url=selected['source_url'])
     if document._utc(index['received_at_utc']) > document._utc(receipt['requested_at_utc']):
         raise ValueError('document acquired before archive')
-    parsed = parse(raw, received_at=receipt['received_at_utc'])
+    parsed = parse(raw, received_at=receipt['received_at_utc'], source_url=selected['source_url'])
     if parsed['observation_month'] != selected['observation_month']: raise ValueError('archive/document month mismatch')
     return {**parsed, **selected, **refs, 'policy': POLICY, 'raw_sha256': receipt['raw_sha256'],
         'received_at': receipt['received_at_utc'], 'system_available_at': receipt['received_at_utc'],
-        'listed_publication_date': None, 'source_publication_time': None,
+        'listed_publication_date': selected.get('listed_publication_date'), 'source_publication_time': None,
         'index_received_at': index['received_at_utc'], 'scope': 'latest_listed_monthly_cpi_received_reference',
         'latest_selection_scope': 'official_monthly_archive_at_receipt', 'factual_authority': True,
         'consumer_factual_use_allowed': True, 'revision_policy': 'freeze_each_received_vintage_no_backdating',
-        'limitations': ['publication_date_and_hour_unverified', 'calendar_not_required_for_dated_context',
+        'limitations': ['publication_hour_unverified' if selected.get('listed_publication_date')
+                        else 'publication_date_and_hour_unverified', 'calendar_not_required_for_dated_context',
             'maximum_observation_age_62_calendar_days_not_release_timeliness_proof'], **dict.fromkeys(DENIED, False)}
 
 

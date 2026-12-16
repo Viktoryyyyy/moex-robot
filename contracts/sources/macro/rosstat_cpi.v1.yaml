@@ -10,6 +10,7 @@ endpoints:
   archive_index: https://rosstat.gov.ru/compendium/document/50798
   weekly_release_pattern: https://rosstat.gov.ru/storage/mediabank/{document}.html
   monthly_release_pattern: https://rosstat.gov.ru/storage/mediabank/{document}.html
+  dated_release_pattern: https://rosstat.gov.ru/storage/mediabank/{number}_{DD-MM-YYYY}.pdf
   announcements_reference: https://rosstat.gov.ru/announcements
 
 transport:
@@ -18,6 +19,8 @@ transport:
   certificate_pinning_required: true
   redirects_allowed: false
   response_content_type: text/html
+  dated_pdf_response_content_type: application/pdf
+  dated_pdf_publication_check: index_filename_and_printed_date_must_agree
   raw_body_max_bytes: 2000000
   immutable_receipt_required: true
   immutable_raw_required: true

@@ -21,7 +21,7 @@ _HASH = re.compile(r'[0-9a-f]{64}')
 _MONTH = re.compile(r'\d{4}-\d{2}')
 _INDEX = re.compile(r'\d{1,3}\.\d{2}')
 _CHANGE = re.compile(r'-?\d{1,3}\.\d{2}')
-_RELEASE_URL = re.compile(r'https://rosstat\.gov\.ru/storage/mediabank/[^/]+\.html')
+_RELEASE_URL = re.compile(r'https://rosstat\.gov\.ru/storage/mediabank/(?:[^/]+\.html|[0-9]+_[0-9]{2}-[0-9]{2}-[0-9]{4}\.pdf)')
 
 SERIES = {
     'ROSSTAT_WEEKLY_CPI_ESTIMATE': {
