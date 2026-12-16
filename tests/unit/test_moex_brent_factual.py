@@ -76,22 +76,23 @@ def component(data=None):
     return {"status": "READY", "data_as_of": data["received_at"], "data": data}
 
 
-def currency_unit_fact():
+def currency_unit_fact(unit="USD"):
     """Synthetic source fixture reconstructed from the observed ISS UNIT format."""
     docs = documents(secid="BRX6", expiry="2026-11-02")
-    set_description(docs[1], "UNIT", "USD")
+    set_description(docs[1], "UNIT", unit)
     return collect(docs)
 
 
-def test_currency_unit_preserves_source_text_and_proves_per_barrel_basis():
-    data, calls, raw = currency_unit_fact()
+@pytest.mark.parametrize("unit", ["USD", "В USD за 1 баррель"])
+def test_currency_unit_preserves_source_text_and_proves_per_barrel_basis(unit):
+    data, calls, raw = currency_unit_fact(unit)
     assert len(calls) == 3 and data["secid"] == "BRX6"
-    assert data["source_unit_text"] == data["identity_evidence"]["unit"] == "USD"
+    assert data["source_unit_text"] == data["identity_evidence"]["unit"] == unit
     assert data["price_unit"] == "USD/barrel" and data["quote_currency"] == "USD"
     assert data["contract_size_barrels"] == 10 and data["price"] == 95.88
     proof = data["quote_unit_evidence"]
     assert proof["schema_version"] == "moex_brent_quote_unit.v1"
-    assert proof["asset_code"] == "BR" and proof["native_unit"] == "USD"
+    assert proof["asset_code"] == "BR" and proof["native_unit"] == unit
     assert proof["parameter_source_url"] == "https://www.moex.com/ru/derivatives/commodity/oil/"
     assert proof["price_unit"] == "USD/barrel" and proof["contract_size_barrels"] == 10
     assert data["provenance"][1]["raw_payload_sha256"] == hashlib.sha256(raw[1]).hexdigest()
@@ -122,9 +123,10 @@ def test_currency_unit_persisted_proof_is_required_and_bound(defect):
 
 
 @pytest.mark.parametrize("lot", [1, 100])
-def test_currency_unit_refuses_other_contract_sizes_even_when_native_fields_agree(lot):
+@pytest.mark.parametrize("unit", ["USD", "В USD за 1 баррель"])
+def test_currency_unit_refuses_other_contract_sizes_even_when_native_fields_agree(lot, unit):
     docs = documents()
-    set_description(docs[1], "UNIT", "USD")
+    set_description(docs[1], "UNIT", unit)
     set_description(docs[1], "LOTSIZE", str(lot))
     set_value(docs[0], "securities", "LOTVOLUME", lot)
     with pytest.raises(brent.BrentFactualError, match="quote unit"):
@@ -255,7 +257,7 @@ def test_tied_expiry_and_duplicate_security_fail_closed():
             collect(docs)
 
 
-@pytest.mark.parametrize("unit", [None, "RUB/barrel", "USD/contract", "points"])
+@pytest.mark.parametrize("unit", [None, "RUB/barrel", "USD/contract", "points", "В USD за 10 баррелей", "В USD за 1 баррель "])
 def test_unit_is_proven_not_assumed(unit):
     docs = documents()
     set_description(docs[1], "UNIT", unit)

@@ -25,6 +25,12 @@ oversized documents and modified certificate files fail closed. No global SSL
 defaults, OS certificate stores or unrelated clients are changed. Certificate
 expiry is still enforced; renewal requires a reviewed certificate update.
 
+Dated CPI documents use the numbered DD-MM-YYYY PDF path on the same host.
+The transport requires application/pdf and a PDF signature, with the existing
+TLS and byte limits. The receipt binds the raw PDF digest and URL. Replay
+reads the corresponding .pdf file and checks the digest before extraction.
+Index acquisition continues to require text/html.
+
 Example: `PYTHONPATH=.:src python -m moex_research.external_data.rosstat_https
 --url https://rosstat.gov.ru/storage/mediabank/134_02-09-2026.html --output PATH`.
 This freezes the body and a receipt manifest. Transport success does not establish

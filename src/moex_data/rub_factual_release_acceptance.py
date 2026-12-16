@@ -198,14 +198,14 @@ def projection_completeness(snapshot, value, *, now):
         bundle.revoke_current(view, bundle._check_current(view, now=now), now=now)
     components = view.get('components', {})
     from moex_research.external_data.brent_daily_context import describe as oil_context
-    from moex_research.external_data.moex_brent_factual import factual_usable as oil_usable
+    from moex_research.external_data.moex_brent_factual import factual_usable as oil_usable, quote_unit_metadata
     oil_component = components.get('oil', {})
     oil = oil_component.get('data') or {}
     oil_facts = [fact for fact in value['facts'] if fact['factor'] == 'oil']
     _require(len(oil_facts) == int(oil_usable(oil_component)), 'oil fact cardinality must match reconciled admission')
     if oil_facts:
         unit_fields = ('source_unit_text', 'quote_currency', 'contract_size_barrels', 'quote_unit_evidence')
-        expected_unit = {key: oil[key] for key in unit_fields} if oil.get('source_unit_text') == 'USD' else {}
+        expected_unit = quote_unit_metadata(oil)
         actual_unit = {key: oil_facts[0]['values'][key] for key in unit_fields if key in oil_facts[0]['values']}
         _require(actual_unit == expected_unit, 'oil quote unit bidirectional projection completeness')
         _require(oil_facts[0]['values'].get('daily_weekly_context') == oil_context(oil.get('daily_weekly_context'), oil, now=now), 'oil history bidirectional projection completeness')

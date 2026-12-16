@@ -52,19 +52,34 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError('Rosstat source redirect refused')
 
 
+DATED_PDF = re.compile(r'https://rosstat\.gov\.ru/storage/mediabank/[0-9]+_(\d{2}-\d{2}-\d{4})\.pdf')
+
+
+def evidence_suffix(url):
+    if url.endswith('.pdf'):
+        if not DATED_PDF.fullmatch(url):
+            raise ValueError('unsupported Rosstat PDF route')
+        return '.pdf'
+    return '.html'
+
+
 def fetch(url, *, timeout=10):
     validate_url(url)
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not 0 < timeout <= 30:
         raise ValueError('timeout must be within (0, 30] seconds')
+    pdf = evidence_suffix(url) == '.pdf'
+    mime = 'application/pdf' if pdf else 'text/html'
     opener = build_opener(NoRedirect(), HTTPSHandler(context=tls_context()))
     requested = datetime.now(timezone.utc)
     with opener.open(Request(url, headers={'User-Agent': 'moex-robot-rosstat-factual/1',
-                                          'Accept': 'text/html'}), timeout=timeout) as response:
+                                          'Accept': mime}), timeout=timeout) as response:
         if response.geturl() != url or response.status != 200:
             raise ValueError('unexpected Rosstat response route or status')
-        if response.headers.get_content_type() != 'text/html':
-            raise ValueError('Rosstat HTML document required')
+        if response.headers.get_content_type() != mime:
+            raise ValueError('Rosstat PDF document required' if pdf else 'Rosstat HTML document required')
         raw = response.read(MAX_BYTES + 1)
+    if pdf and not raw.startswith(b'%PDF-'):
+        raise ValueError('invalid Rosstat PDF signature')
     received = datetime.now(timezone.utc)
     if received < requested or not 0 < len(raw) <= MAX_BYTES:
         raise ValueError('invalid Rosstat receipt or document size')
@@ -92,7 +107,7 @@ def capture(url, *, output, timeout=10):
     if directory.is_symlink():
         raise ValueError('evidence directory symlink refused')
     directory.mkdir(parents=True, exist_ok=True)
-    _freeze(directory / (evidence['raw_sha256'] + '.html'), raw)
+    _freeze(directory / (evidence['raw_sha256'] + evidence_suffix(url)), raw)
     encoded = json.dumps(evidence, sort_keys=True, separators=(',', ':')).encode()
     digest = sha256(encoded).hexdigest()
     manifest = directory / (digest + '.json')

@@ -131,8 +131,78 @@ def select(raw, *, now):
     return _select(_parse_index(raw), now=now)
 
 
+DATED_TITLE = 'Срочная информация (по датам)'
+
+
+def _dated_release(parser, prefix, period_key, now):
+    # The date archive mixes topics and layouts. Select by observation period
+    # before inspecting the format, so an unsupported latest issue blocks use.
+    cards = [n for n in parser.nodes if 'toggle-card__title' in n['classes'] and _text(n) == DATED_TITLE]
+    if len(cards) != 1:
+        raise ValueError('one dated archive required')
+    sections = [n for n in cards[0]['ancestors'] if 'toggle-card' in n['classes']]
+    if not sections:
+        raise ValueError('dated archive scope missing')
+    rows = {}
+    for node in parser.nodes:
+        if not any(a is sections[-1] for a in node['ancestors']):
+            continue
+        if not {'document-list__item-title', 'document-list__item-info'}.intersection(node['classes']):
+            continue
+        parents = [a for a in node['ancestors'] if
+                   {'document-list__item--row', 'document-list__item--col'}.intersection(a['classes'])]
+        if len(parents) != 1:
+            if _text(node).startswith(prefix):
+                raise ValueError('ambiguous dated CPI row')
+            continue
+        row = parents[0]
+        _, labels, infos = rows.setdefault(id(row), (row, [], []))
+        if 'document-list__item-title' in node['classes']:
+            labels.append(_text(node))
+        else:
+            infos.append(_text(node))
+    candidates = []
+    for row, labels, infos in rows.values():
+        if not any(label.startswith(prefix) for label in labels):
+            continue
+        if len(labels) != 1 or not labels[0].startswith(prefix + ' '):
+            raise ValueError('ambiguous dated CPI label')
+        label = labels[0][len(prefix) + 1:]
+        candidates.append((period_key(label), label, row, infos))
+    if not candidates:
+        raise ValueError('no dated CPI release')
+    latest = max(c[0] for c in candidates)
+    matches = [c for c in candidates if c[0] == latest]
+    if len(matches) != 1:
+        raise ValueError('ambiguous newest dated CPI release')
+    _, label, row, infos = matches[0]
+    if len(row['links']) != 1 or len(infos) != 1:
+        raise ValueError('ambiguous newest CPI link or publication date')
+    url = urljoin(INDEX_URL, row['links'][0])
+    transport.validate_url(url)
+    link = transport.DATED_PDF.fullmatch(url)
+    listed = re.search(r', (\d{2}\.\d{2}\.\d{4})$', infos[0])
+    if not link or not listed or listed[1].replace('.', '-') != link[1]:
+        raise ValueError('dated CPI route and publication date disagree')
+    day = datetime.strptime(listed[1], '%d.%m.%Y').date()
+    if not latest <= day <= document._utc(now).astimezone(ZoneInfo('Europe/Moscow')).date():
+        raise ValueError('dated CPI publication outside observation and receipt')
+    return {'source_url': url, 'archive_period_label': label, 'listed_publication_date': day.isoformat()}
+
+
 def _select(parser, *, now):
     titles = [n for n in parser.nodes if 'toggle-card__title' in n['classes'] and _text(n) == TITLE]
+    if not titles:
+        def week_end(label):
+            if not label.endswith(' года'):
+                raise ValueError('invalid dated weekly label')
+            return document.period_dates(label.removesuffix(' года'))[1]
+
+        issue = _dated_release(parser, 'Об оценке индекса потребительских цен', week_end, now)
+        today = document._utc(now).astimezone(ZoneInfo('Europe/Moscow')).date()
+        if (today - datetime.fromisoformat(issue['listed_publication_date']).date()).days > MAX_PUBLICATION_DAYS:
+            raise ValueError('expired dated weekly release')
+        return issue
     if len(titles) != 1: raise ValueError('one weekly CPI archive required')
     sections = [n for n in titles[0]['ancestors'] if 'toggle-card' in n['classes']]
     if not sections: raise ValueError('weekly archive scope missing')
@@ -194,7 +264,8 @@ def _receipt(path, digest, *, now, expected_url=None):
     now = document._utc(now)
     if not requested <= received <= now or (now - received).total_seconds() > MAX_RECEIPT_SECONDS:
         raise ValueError('expired receipt or invalid causal order')
-    raw = document._read(path.parent / (value['raw_sha256'] + '.html'), value['raw_sha256'], '.html')
+    suffix = transport.evidence_suffix(value['source_url'])
+    raw = document._read(path.parent / (value['raw_sha256'] + suffix), value['raw_sha256'], suffix)
     return value, raw
 
 

@@ -9,7 +9,16 @@ An ambiguous, future-dated or unsupported newest release blocks admission;
 there is no fallback to an older parsable document. All archive row publication
 dates must be interpretable before selection.
 
-Both HTTP receipts and raw HTML vintages are frozen under
+If the dedicated section is absent, the adapter checks the unique
+«Срочная информация (по датам)» card. It filters by exact CPI topic and
+selects the unique latest observation period before validating the link.
+The newest dated PDF must match the index publication date, dated filename,
+printed first-page date, period, calendar, summary and total row. The monthly
+adapter uses the same dated card and independently checks the monthly bases.
+An unsupported newest entry blocks admission. No OCR or older-release fallback
+is used. The official release hour remains unknown.
+
+Both HTTP receipts and raw HTML or PDF documents are frozen under
 `MOEX_DATA_ROOT/raw/external/rosstat_weekly_cpi`. Read-time reconciliation
 replays the hashes, pinned transport evidence, index selection and numeric
 parser; verifies archive/document period agreement and request/receipt order;
@@ -20,9 +29,8 @@ policies, not proof that an expected release has not been missed.
 
 The component grants only `latest_listed_weekly_estimate_dated_context`.
 The archive's listed date is preserved separately from actual receipt-time
-availability; the exact publication timestamp remains unknown. The numeric
-parser currently supports only same-month weekly estimates. Cross-month latest
-releases fail closed pending real-format acceptance. Final monthly CPI,
+availability; the exact publication timestamp remains unknown. Weekly PDF support requires the three explicit bases and a matching table.
+The special January HTML format remains available on its existing route. Final monthly CPI,
 full Rosstat macro coverage, the publication calendar, historical PIT and
 forecast alignment remain unaccepted. Consensus and surprise remain null;
 training, evaluation and trading are not enabled.

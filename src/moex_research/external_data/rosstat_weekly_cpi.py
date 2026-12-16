@@ -9,7 +9,8 @@ import json
 from pathlib import Path
 import re
 
-from .rosstat_https import CERTIFICATES, MAX_BYTES, POLICY, _freeze, validate_url
+from . import rosstat_cpi_pdf as pdf
+from .rosstat_https import CERTIFICATES, MAX_BYTES, POLICY, _freeze, validate_url, evidence_suffix
 
 SCHEMA = 'rosstat_weekly_cpi_document.v1'
 MONTHS = dict(zip(('января февраля марта апреля мая июня июля августа сентября '
@@ -83,10 +84,17 @@ def _utc(value):
     return result.astimezone(timezone.utc)
 
 
-def parse(raw, *, received_at):
+def parse(raw, *, received_at, source_url=''):
     """Weekly estimates with explicit source bases, not final monthly CPI."""
     if not 0 < len(raw) <= MAX_BYTES:
         raise ValueError('invalid document size')
+    if source_url.endswith('.pdf'):
+        text, printed = pdf.first_page(raw, source_url, _utc(received_at), MONTHS)
+        label, summary, month_header, values = pdf.weekly_fields(text, PERIOD)
+        start, end = period_dates(label)
+        if end > printed or month_header != f'{label.split()[-2]} {end.year} г.':
+            raise ValueError('weekly PDF period or header mismatch')
+        return _weekly_result(start, end, summary, values)
     doc = Document()
     doc.feed(raw.decode('utf-8-sig'))
     doc.close()
@@ -102,24 +110,32 @@ def parse(raw, *, received_at):
     candidates = [p for p in doc.paragraphs if p.startswith('За период ') and 'индекс потребительских цен' in p]
     if len(candidates) != 1:
         raise ValueError('one unambiguous CPI summary required')
+    return _weekly_result(start, end, candidates[0], None, doc=doc, month=month, year=year)
+
+
+def _weekly_result(start, end, paragraph, table_values, *, doc=None, month=None, year=None):
     summary = re.match('За период (' + PERIOD + r') г\. индекс потребительских цен(?:\d+)?'
         r', по оценке Росстата, составил ' + INDEX + r'%, с начала месяца [–—-] '
-        + INDEX + r'%, с начала года [–—-] ' + INDEX + r'%(?: \(справочно:|\.)', candidates[0])
+        + INDEX + r'%, с начала года [–—-] ' + INDEX + r'%(?: \(справочно:|\.)', paragraph)
     january = False
     if not summary and start == date(start.year, 1, 1):
         summary = re.match('За период (' + PERIOD + r') г\. индекс потребительских цен(?:\d+)?'
-            r', по оценке Росстата, составил ' + INDEX + r'% \(справочно:', candidates[0])
+            r', по оценке Росстата, составил ' + INDEX + r'% \(справочно:', paragraph)
         january = True
     if not summary or period_dates(summary[1]) != (start, end):
         raise ValueError('CPI summary identity or units mismatch')
     values = summary.groups()[6:]
-    rows = [r for r in doc.rows if r and r[0] == 'Индекс потребительских цен (оценка)']
-    if len(rows) != 1 or len(rows[0]) != (5 if january else 6) or rows[0][1:(2 if january else 3)] != list(values[:2]):
-        raise ValueError('CPI summary and table disagree')
-    headers = [r for r in doc.rows if len(r) == (3 if january else 4) and
-               r[1] == (f'С начала {month} {year} г.' if january else 'К предыдущей дате регистрации')]
-    if len(headers) != 1 or (not january and headers[0][2] != f'С начала {month} {year} г.'):
-        raise ValueError('CPI table period or column identity mismatch')
+    if doc is None:
+        if january or table_values[:2] != list(values[:2]):
+            raise ValueError('CPI summary and table disagree')
+    else:
+        rows = [r for r in doc.rows if r and r[0] == 'Индекс потребительских цен (оценка)']
+        if len(rows) != 1 or len(rows[0]) != (5 if january else 6) or rows[0][1:(2 if january else 3)] != list(values[:2]):
+            raise ValueError('CPI summary and table disagree')
+        headers = [r for r in doc.rows if len(r) == (3 if january else 4) and
+                   r[1] == (f'С начала {month} {year} г.' if january else 'К предыдущей дате регистрации')]
+        if len(headers) != 1 or (not january and headers[0][2] != f'С начала {month} {year} г.'):
+            raise ValueError('CPI table period or column identity mismatch')
     numbers = [Decimal(v.replace(',', '.')) for v in values]
     if any(v <= 0 for v in numbers):
         raise ValueError('nonpositive CPI index')
@@ -164,7 +180,8 @@ def replay(manifest, *, manifest_sha256, now):
     manifest = Path(manifest)
     receipt = json.loads(_read(manifest, manifest_sha256, '.json'))
     validate_url(receipt['source_url'])
-    if not re.fullmatch(r'https://rosstat\.gov\.ru/storage/mediabank/[^/]+\.html', receipt['source_url']):
+    suffix = evidence_suffix(receipt['source_url'])
+    if suffix == '.html' and not re.fullmatch(r'https://rosstat\.gov\.ru/storage/mediabank/[^/]+\.html', receipt['source_url']):
         raise ValueError('CPI media document required')
     if (receipt.get('policy') != POLICY or receipt.get('certificate_sha256') != CERTIFICATES
         or receipt.get('tls_chain_and_hostname_verified') is not True
@@ -174,8 +191,8 @@ def replay(manifest, *, manifest_sha256, now):
     requested, received = (_utc(receipt[k]) for k in ('requested_at_utc', 'received_at_utc'))
     if not requested <= received <= _utc(now):
         raise ValueError('invalid receipt causal order')
-    raw = _read(manifest.parent / (receipt['raw_sha256'] + '.html'), receipt['raw_sha256'], '.html')
-    fact = parse(raw, received_at=received)
+    raw = _read(manifest.parent / (receipt['raw_sha256'] + suffix), receipt['raw_sha256'], suffix)
+    fact = parse(raw, received_at=received, source_url=receipt['source_url'])
     return {'schema_version': SCHEMA, **fact, 'source_url': receipt['source_url'],
         'raw_sha256': receipt['raw_sha256'], 'receipt_sha256': manifest_sha256,
         'system_available_at': received.isoformat(), 'source_publication_time': None,
