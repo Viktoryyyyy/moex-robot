@@ -1,0 +1,10 @@
+[Unit]
+Description=USDRUBF VWAP10 daily, Moscow
+
+[Timer]
+OnCalendar=*-*-* 07:45:00 Europe/Moscow
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

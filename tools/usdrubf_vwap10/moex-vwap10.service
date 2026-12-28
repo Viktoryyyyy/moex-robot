@@ -1,0 +1,10 @@
+[Unit]
+Description=USDRUBF VWAP10 observations only
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/moex-vwap10
+ExecStart=%h/moex_bot/venv/bin/python -B monitor.py --save
+TimeoutStartSec=10min
+NoNewPrivileges=yes
+UMask=0077
