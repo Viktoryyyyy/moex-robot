@@ -1,0 +1,2 @@
+target,requests,seen,start,end,cadence_s,last_absent,last_absent_lag,error,result,first_sent,first_received,processed,source,source_lag,receipt_lag,processed_lag,complete,versions,subsequently_absent
+2026-12-29T16:45:00.000+03:00,24,18,2026-12-29T16:44:49.000+03:00,2026-12-29T16:45:58.935+03:00,3,2026-12-29T16:45:05.142+03:00,5.142,,observed,2026-12-29T16:45:07.001+03:00,2026-12-29T16:45:07.544+03:00,2026-12-29T16:45:07.549+03:00,2026-12-29 16:45:06,6,7.544,7.549,True,1,0
