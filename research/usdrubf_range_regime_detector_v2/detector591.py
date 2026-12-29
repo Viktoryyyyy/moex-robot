@@ -133,7 +133,7 @@ def confirmed(m,q,i,rule,start,s):
         return (i>start and m.day[i-1]==m.day[i] and m.ts[i-1]==m.bt[i]
                 and beyond(q,m.c[i-1])==s)
     return (i-12>=start and full(m,i,12) and full(m,i-12,12) and m.day[i]==m.day[i-12]
-            and beyond(q,m.c[i-12])==s)
+            and m.ts[i-12]==m.bt[i-11] and beyond(q,m.c[i-12])==s)
 
 
 def scan(m,q,conf,candidates,wait):

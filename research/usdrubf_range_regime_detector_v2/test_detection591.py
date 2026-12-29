@@ -54,6 +54,16 @@ class TestDetection(unittest.TestCase):
             self.assertTrue(confirmed(m,q,first,rule,0,1))
         self.assertFalse(confirmed(m,q,23,'H1',12,1))
 
+    def test_missing_whole_hour(self):
+        m,q = fixture(),card()
+        m.c[:] = 91.
+        m.clock[12:] += 60
+        for values in [m.bt,m.ts]:
+            values[12:] += np.timedelta64(1,'h')
+        self.assertTrue(full(m,11,12) and full(m,23,12))
+        self.assertFalse(confirmed(m,q,23,'H1',0,1))
+        self.assertTrue(confirmed(m,q,35,'H1',0,1))
+
     def test_gap_and_night(self):
         m,q = fixture(),card()
         m.c[:] = 91
