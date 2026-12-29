@@ -1,0 +1,4 @@
+feature,verdict,direction_stable,independent_test
+v15,INSUFFICIENT_EVIDENCE,False,False
+rejection,INSUFFICIENT_EVIDENCE,True,False
+flow,INSUFFICIENT_EVIDENCE,False,False

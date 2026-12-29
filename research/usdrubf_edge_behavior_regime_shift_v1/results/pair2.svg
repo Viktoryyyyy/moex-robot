@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 726" width="1100" height="726" font-family="Arial, sans-serif"><title>Контрпример   /   нижняя граница</title><rect width="100%" height="100%" fill="white"/>
+<text x="32.0" y="39.0" font-size="25" fill="#182f46" text-anchor="start" font-weight="700">Контрпример   /   нижняя граница</text>
+<text x="32.0" y="70.0" font-size="16" fill="#51677d" text-anchor="start" font-weight="400">Наружу — вверх. Закрытия показаны в долях ширины от внешней границы. Точка исхода — касание.</text>
+<text x="33.0" y="114.0" font-size="18" fill="#00756e" text-anchor="start" font-weight="700">Отбой    /    28.03.2025    /    C через 5 мин</text>
+<text x="1064.0" y="114.0" font-size="16" fill="#51677d" text-anchor="end" font-weight="400">W/ATR  1,23     ATR/цена  2,11%     v15  0,036</text>
+<rect x="98.0" y="187.0" width="947.0" height="13.6" fill="#eaf1f9"/>
+<rect x="98.0" y="309.4" width="947.0" height="13.6" fill="#eaf1f9"/>
+<path d="M98.0 159.8L1045.0 159.8" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="164.8" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">+0,20</text>
+<path d="M98.0 187.0L1045.0 187.0" stroke="#51677d" stroke-width="1.2"/>
+<text x="86.0" y="192.0" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Край</text>
+<path d="M98.0 255.0L1045.0 255.0" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="260.0" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Серед.</text>
+<path d="M98.0 309.4L1045.0 309.4" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="314.4" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Цель</text>
+<path d="M210.0 142.0L210.0 327.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="210.0" y="136.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">A</text>
+<path d="M244.0 142.0L244.0 327.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="244.0" y="136.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">B</text>
+<path d="M278.0 142.0L278.0 327.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="278.0" y="136.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">C</text>
+<path d="M108.0 215.4L142.0 211.1" stroke="#00756e" stroke-width="2.6"/>
+<path d="M142.0 211.1L176.0 209.9" stroke="#00756e" stroke-width="2.6"/>
+<path d="M176.0 209.9L210.0 210.5" stroke="#00756e" stroke-width="2.6"/>
+<path d="M210.0 210.5L244.0 202.5" stroke="#00756e" stroke-width="2.6"/>
+<path d="M244.0 202.5L278.0 205.5" stroke="#00756e" stroke-width="2.6"/>
+<path d="M278.0 205.5L312.0 209.3" stroke="#00756e" stroke-width="2.6"/>
+<path d="M312.0 209.3L346.0 209.9" stroke="#00756e" stroke-width="2.6"/>
+<path d="M346.0 209.9L380.0 214.8" stroke="#00756e" stroke-width="2.6"/>
+<path d="M380.0 214.8L407.3 215.4" stroke="#00756e" stroke-width="2.6"/>
+<path d="M407.3 215.4L448.2 216.1" stroke="#00756e" stroke-width="2.6"/>
+<path d="M448.2 216.1L489.2 221.6" stroke="#00756e" stroke-width="2.6"/>
+<path d="M489.2 221.6L530.1 226.6" stroke="#00756e" stroke-width="2.6"/>
+<path d="M530.1 226.6L571.0 222.9" stroke="#00756e" stroke-width="2.6"/>
+<path d="M571.0 222.9L612.0 227.8" stroke="#00756e" stroke-width="2.6"/>
+<path d="M612.0 227.8L652.9 232.7" stroke="#00756e" stroke-width="2.6"/>
+<path d="M652.9 232.7L693.9 242.0" stroke="#00756e" stroke-width="2.6"/>
+<path d="M693.9 242.0L734.8 241.4" stroke="#00756e" stroke-width="2.6"/>
+<path d="M734.8 241.4L775.7 236.5" stroke="#00756e" stroke-width="2.6"/>
+<path d="M775.7 236.5L816.7 231.5" stroke="#00756e" stroke-width="2.6"/>
+<path d="M816.7 231.5L857.6 234.6" stroke="#00756e" stroke-width="2.6"/>
+<path d="M857.6 234.6L898.5 237.7" stroke="#00756e" stroke-width="2.6"/>
+<path d="M898.5 237.7L939.5 254.4" stroke="#00756e" stroke-width="2.6"/>
+<path d="M939.5 254.4L980.4 266.1" stroke="#00756e" stroke-width="2.6"/>
+<path d="M980.4 266.1L1021.4 306.3" stroke="#00756e" stroke-width="2.6"/>
+<path d="M1021.4 306.3L1035.0 309.4" stroke="#00756e" stroke-width="2.6"/>
+<circle cx="210.0" cy="210.5" r="4" fill="#182f46"/>
+<circle cx="244.0" cy="202.5" r="4" fill="#182f46"/>
+<circle cx="278.0" cy="205.5" r="4" fill="#182f46"/>
+<circle cx="1035.0" cy="309.4" r="6" fill="#00756e"/>
+<text x="1040.0" y="140.0" font-size="14" fill="#00756e" text-anchor="end" font-weight="700">Исход через 52 бар.</text>
+<path d="M380.0 141.0L380.0 324.0" stroke="#a7b8c9" stroke-width="1"/>
+<text x="108.0" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">-4</text>
+<text x="244.0" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">0</text>
+<text x="380.0" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">4</text>
+<text x="489.2" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">12</text>
+<text x="625.6" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">22</text>
+<text x="762.1" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">32</text>
+<text x="898.5" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">42</text>
+<text x="1035.0" y="349.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">52</text>
+<text x="33.0" y="382.0" font-size="18" fill="#b64029" text-anchor="start" font-weight="700">Уход наружу    /    23.09.2022    /    C через 5 мин</text>
+<text x="1064.0" y="382.0" font-size="16" fill="#51677d" text-anchor="end" font-weight="400">W/ATR  1,31     ATR/цена  1,98%     v15  -0,272</text>
+<rect x="98.0" y="455.0" width="947.0" height="13.8" fill="#eaf1f9"/>
+<rect x="98.0" y="577.2" width="947.0" height="13.8" fill="#eaf1f9"/>
+<path d="M98.0 427.8L1045.0 427.8" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="432.8" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">+0,20</text>
+<path d="M98.0 455.0L1045.0 455.0" stroke="#51677d" stroke-width="1.2"/>
+<text x="86.0" y="460.0" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Край</text>
+<path d="M98.0 523.0L1045.0 523.0" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="528.0" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Серед.</text>
+<path d="M98.0 577.2L1045.0 577.2" stroke="#d9e2ec" stroke-width="1.2"/>
+<text x="86.0" y="582.2" font-size="14" fill="#51677d" text-anchor="end" font-weight="400">Цель</text>
+<path d="M210.0 410.0L210.0 595.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="210.0" y="404.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">A</text>
+<path d="M244.0 410.0L244.0 595.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="244.0" y="404.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">B</text>
+<path d="M278.0 410.0L278.0 595.0" stroke="#c5d2df" stroke-width="1.3"/>
+<text x="278.0" y="404.0" font-size="15" fill="#182f46" text-anchor="middle" font-weight="700">C</text>
+<path d="M108.0 439.5L142.0 432.6" stroke="#b64029" stroke-width="2.6"/>
+<path d="M142.0 432.6L176.0 456.7" stroke="#b64029" stroke-width="2.6"/>
+<path d="M176.0 456.7L210.0 476.5" stroke="#b64029" stroke-width="2.6"/>
+<path d="M210.0 476.5L244.0 488.6" stroke="#b64029" stroke-width="2.6"/>
+<path d="M244.0 488.6L278.0 479.1" stroke="#b64029" stroke-width="2.6"/>
+<path d="M278.0 479.1L312.0 455.0" stroke="#b64029" stroke-width="2.6"/>
+<path d="M312.0 455.0L346.0 432.6" stroke="#b64029" stroke-width="2.6"/>
+<path d="M346.0 432.6L380.0 444.7" stroke="#b64029" stroke-width="2.6"/>
+<path d="M380.0 444.7L407.3 446.4" stroke="#b64029" stroke-width="2.6"/>
+<path d="M407.3 446.4L448.2 434.3" stroke="#b64029" stroke-width="2.6"/>
+<path d="M448.2 434.3L461.9 427.8" stroke="#b64029" stroke-width="2.6"/>
+<circle cx="210.0" cy="476.5" r="4" fill="#182f46"/>
+<circle cx="244.0" cy="488.6" r="4" fill="#182f46"/>
+<circle cx="278.0" cy="479.1" r="4" fill="#182f46"/>
+<circle cx="461.9" cy="427.8" r="6" fill="#b64029"/>
+<text x="1040.0" y="408.0" font-size="14" fill="#b64029" text-anchor="end" font-weight="700">Исход через 10 бар.</text>
+<path d="M380.0 409.0L380.0 592.0" stroke="#a7b8c9" stroke-width="1"/>
+<text x="108.0" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">-4</text>
+<text x="244.0" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">0</text>
+<text x="380.0" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">4</text>
+<text x="489.2" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">12</text>
+<text x="625.6" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">22</text>
+<text x="762.1" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">32</text>
+<text x="898.5" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">42</text>
+<text x="1035.0" y="617.0" font-size="13" fill="#51677d" text-anchor="middle" font-weight="400">52</text>
+<text x="34.0" y="655.0" font-size="16" fill="#182f46" text-anchor="start" font-weight="400">A — до касания     B — контакт     C — подтверждение отбоя     •     ноль на оси времени — бар B</text>
+<text x="34.0" y="685.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">Первые ±4 бара крупнее. Далее каждое третье закрытие. Ось — наблюдаемые 5m бары, включая переходы дат.</text>
+</svg>

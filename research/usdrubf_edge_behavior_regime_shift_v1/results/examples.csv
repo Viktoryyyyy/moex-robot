@@ -1,0 +1,3 @@
+pair,side,distance,far_speed,escape_speed,far_return,escape_return,far_signal,escape_signal,far_bars,escape_bars
+1,1,0.09979853482,0.08955223881,-0.03649635036,0.1791044776,0.05839416058,True,False,42,8
+2,-1,0.1317224982,0.03636363636,-0.2721518987,0.03181818182,0.1518987342,True,True,52,10
