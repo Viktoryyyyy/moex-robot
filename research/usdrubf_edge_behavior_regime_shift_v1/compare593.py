@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from control593 import save,OOS
 from event593 import FEATURES
-from uncertainty593 import Boot,effort,brier_scores,bounds,N
+from uncertainty593 import Boot,effort,brier_scores,bounds
 
 PRIMARY = ['v15','rejection','flow']
 SCENARIOS = ['far','escape','none','gap','both','censored']
@@ -77,6 +77,7 @@ def summarize(g,label):
                timed=(g.execution=='time').sum(),clean_paths=g.hold.count(),
                **{k:g[k].sum(min_count=1) for k in ['hold','false_exit','mid_only','half_before',
                                                     'half_after','hold_later','stop_hit']},
+               fresh_half=((g.half_after==1)&(g.half_before==0)).sum(),
                returned=g.return_min.count(),return_min=g.return_min.median(),
                **{k:g[k].median() for k in ['x15','x30','x60','move15','move30','move60']},
                **{k+'_n':g[k].count() for k in ['x15','x30','x60']})

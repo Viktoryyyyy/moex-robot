@@ -72,3 +72,39 @@ def examples(m,z,out):
                             far_return=a.rejection,escape_return=b.rejection,far_signal=a.C>=0,escape_signal=b.C>=0,
                             far_bars=a.when-a.B,escape_bars=b.when-b.B))
     save(summary,out/'examples.csv')
+
+
+def annual_chart(out):
+    import pandas as pd
+    from maps589 import Chart,TEAL,RED,SLATE,INK,GRID
+    v = pd.read_csv(out/'annual.csv')
+    v = v[v.model=='V2'].set_index('period')
+    c = Chart(565,'Изменение по годам')
+    c.text(32,42,'Первый отбой   /   результат на 100 дат',26,weight=700)
+    c.text(32,75,'Одинаковая шкала риска, без отбора по результату. Проверочный период заканчивается в сентябре 2026.',16,SLATE)
+    c.text(33,126,'Период',16,SLATE)
+    c.text(240,126,'Входы / подходы',16,SLATE,'middle')
+    c.text(399,126,'Цели / стопы',16,SLATE,'middle')
+    scale = lambda x: 700+x*112
+    for k in [-1,0,1,2]:
+        c.line(scale(k),138,scale(k),462,SLATE if k==0 else GRID,1.3)
+        c.text(scale(k),126,str(k)+'R',15,SLATE,'middle')
+    for j,(key,label) in enumerate([('2022','2022 с 26.04'),('2023','2023'),('2024','2024'),('2025','2025'),
+                                     ('JanSep26','2026 I–IX'),('final','2026 X–28.XII')]):
+        y = 163+54*j
+        r = v.loc[key]
+        if j in (3,5):
+            c.line(32,y-26,1064,y-26,'#a8bbc9',1.5)
+        color = TEAL if r.net100>0 else RED
+        c.text(32,y+5,label,17,INK,weight=700)
+        c.text(240,y+5,f'{int(r.trades)} / {int(r.approaches)}',17,INK,'middle')
+        c.text(399,y+5,f'{int(r.target)} / {int(r.stop)}',17,INK,'middle')
+        c.rect(min(scale(0),scale(r.net100)),y-7,abs(112*r.net100),14,color)
+        c.dot(scale(r.off100),y,INK,5)
+        c.text(1063,y+5,num(r.net100),17,color,'end',700)
+    c.rect(32,493,26,10,TEAL)
+    c.text(70,505,'С известным фандингом',16,INK)
+    c.dot(401,498,INK,5)
+    c.text(419,505,'Все исполнения без фандинга',16,INK)
+    c.text(32,540,'В 2022 году у двух исполнений ставки неизвестны. Последние 85 дат показаны отдельно.',16,SLATE)
+    c.write(out/'years.svg')

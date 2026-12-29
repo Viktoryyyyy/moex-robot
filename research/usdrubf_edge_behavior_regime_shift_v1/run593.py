@@ -7,7 +7,7 @@ import pandas as pd
 from control593 import market,cards,control,save,digest,REF,PINS
 from event593 import assemble
 from compare593 import compare
-from panels593 import examples
+from panels593 import examples,annual_chart
 
 
 def run(args,verify=False):
@@ -25,6 +25,14 @@ def run(args,verify=False):
     (out/'inputs.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8',newline='\n')
     compare(m,z,out)
     examples(m,z,out)
+    from periods593 import analyze
+    from audit593 import supplement,prefixes
+    analyze(m,z,models,out)
+    supplement(m,z,out)
+    annual_chart(out)
+    if verify:
+        inputs,_ = c.pin(args[1])
+        prefixes(m,h,inputs,paths,z,models,out)
     return m,models,z
 
 

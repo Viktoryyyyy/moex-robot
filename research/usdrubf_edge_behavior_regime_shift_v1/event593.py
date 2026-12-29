@@ -16,7 +16,7 @@ for cut,names in FEATURES.items():
 
 
 def contiguous(m,a,z):
-    return (0<=a<=z<len(m.c) and m.day[a]==m.day[z] and
+    return (0<=a<=z<len(m.ts) and m.day[a]==m.day[z] and
             m.ts[z]-m.ts[a]==np.timedelta64(5*(z-a),'m'))
 
 
@@ -97,6 +97,24 @@ def first(m,seq):
     return None,-1,0
 
 
+def classify(m,start,stop,s,target,outer,first):
+    """Independent forward scan for the two disjoint labels. Stop is exclusive."""
+    for k in range(start,stop):
+        if m.unsafe[k+1]>m.unsafe[first]:
+            return 'gap',-1
+        if s*(m.o[k]-target)<=EPS:
+            return 'far',k
+        if s*(m.o[k]-outer)>=-EPS:
+            return 'escape',k
+        lo,hi = (m.l[k],m.h[k]) if s>0 else (m.h[k],m.l[k])
+        far,escape = s*(lo-target)<=EPS,s*(hi-outer)>=-EPS
+        if far and escape:
+            return 'both',-1
+        if far or escape:
+            return ('far' if far else 'escape'),k
+    return 'none',-1
+
+
 def passage(m,q,i,s,edge,target):
     from paths591 import ordering,first_hit
     from detector591 import beyond
@@ -110,6 +128,9 @@ def passage(m,q,i,s,edge,target):
         return z
     stop = m.last[end]+1
     kind,far,away = ordering(m,i,stop,s,target,edge+s*.2*w,q['first'])
+    primary,when = classify(m,i,stop,s,target,edge+s*.2*w,q['first'])
+    if primary!=kind or (kind in ('far','escape') and when!=(far if kind=='far' else away)):
+        raise ValueError('independent ordering mismatch')
     z.update(outcome=kind,horizon=stop-1,horizon_gap=bool(m.unsafe[stop]-m.unsafe[q['first']]))
     if kind in ('far','escape'):
         z.update(when=far if kind=='far' else away,y=float(kind=='far'))
