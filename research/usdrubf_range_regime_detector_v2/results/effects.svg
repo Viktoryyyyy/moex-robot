@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 464" width="1100" height="464" font-family="Arial, sans-serif"><title>Прирост на один эпизод в проверочных окнах</title><rect width="100%" height="100%" fill="white"/>
+<text x="34.0" y="40.0" font-size="25" fill="#182f46" text-anchor="start" font-weight="700">Прибавка к контролю на один эпизод, R</text>
+<text x="34.0" y="71.0" font-size="16" fill="#51677d" text-anchor="start" font-weight="400">2025   /   I полугодие и III квартал 2026     •     18 независимых эпизодов     •     пропуск даёт ноль</text>
+<path d="M432.4 108.0L432.4 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="432.4" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">-0,8</text>
+<path d="M498.8 108.0L498.8 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="498.8" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">-0,6</text>
+<path d="M565.2 108.0L565.2 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="565.2" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">-0,4</text>
+<path d="M631.6 108.0L631.6 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="631.6" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">-0,2</text>
+<path d="M698.0 108.0L698.0 343.0" stroke="#51677d" stroke-width="2"/>
+<text x="698.0" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">0</text>
+<path d="M764.4 108.0L764.4 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="764.4" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">0,2</text>
+<path d="M830.8 108.0L830.8 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="830.8" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">0,4</text>
+<path d="M897.2 108.0L897.2 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="897.2" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">0,6</text>
+<path d="M963.6 108.0L963.6 343.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="963.6" y="368.0" font-size="14" fill="#51677d" text-anchor="middle" font-weight="400">0,8</text>
+<text x="34.0" y="141.0" font-size="19" fill="#182f46" text-anchor="start" font-weight="700">Первый отбой</text>
+<text x="34.0" y="164.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">дальний край против середины</text>
+<path d="M693.9 143.0L894.6 143.0" stroke="#51677d" stroke-width="2"/>
+<path d="M726.9 143.0L864.3 143.0" stroke="#00756e" stroke-width="8"/>
+<circle cx="795.3" cy="143.0" r="6" fill="#182f46"/>
+<text x="1060.0" y="148.0" font-size="18" fill="#00756e" text-anchor="end" font-weight="700">+0,293</text>
+<text x="34.0" y="223.0" font-size="19" fill="#182f46" text-anchor="start" font-weight="700">Повторные отбои</text>
+<text x="34.0" y="246.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">все входы против первого</text>
+<path d="M451.2 225.0L700.2 225.0" stroke="#51677d" stroke-width="2"/>
+<path d="M495.5 225.0L673.8 225.0" stroke="#b64029" stroke-width="8"/>
+<circle cx="593.1" cy="225.0" r="6" fill="#182f46"/>
+<text x="1060.0" y="230.0" font-size="18" fill="#b64029" text-anchor="end" font-weight="700">-0,316</text>
+<text x="34.0" y="305.0" font-size="19" fill="#182f46" text-anchor="start" font-weight="700">Пробой H1</text>
+<text x="34.0" y="328.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">исполнение против пропуска</text>
+<path d="M545.5 307.0L885.6 307.0" stroke="#51677d" stroke-width="2"/>
+<path d="M595.0 307.0L833.1 307.0" stroke="#00756e" stroke-width="8"/>
+<circle cx="712.3" cy="307.0" r="6" fill="#182f46"/>
+<text x="1060.0" y="312.0" font-size="18" fill="#00756e" text-anchor="end" font-weight="700">+0,043</text>
+<text x="34.0" y="410.0" font-size="16" fill="#51677d" text-anchor="start" font-weight="400">Толстая линия — 95% интервал. Тонкая — интервал с поправкой Бонферрони на восемь оценок.</text>
+<text x="34.0" y="438.0" font-size="16" fill="#182f46" text-anchor="start" font-weight="700">Во всех трёх сравнениях скорректированный интервал включает ноль.</text>
+</svg>
