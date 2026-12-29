@@ -1,0 +1,2 @@
+model,role,migration,stable,following,delta,delta_lo,delta_hi,delta_lo15,trade,candidate_n,mean,mean_lo,mean_lo15,paired,gain_lo,gain_lo15,stress,no_best,wins,dd_ok
+v60,primary,INSUFFICIENT_EVIDENCE,7,2,-0.3571428571,-1,0.2727272727,-1,INSUFFICIENT_EVIDENCE,3,-0.09047545128,-1.087155556,-1.087155556,-0.05053163897,-0.2336190942,-0.4090909091,-0.3890042112,-1.011884369,1,True

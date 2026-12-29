@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,DejaVu Sans,sans-serif">
+<text x="40.0" y="46.0" fill="#172f44" font-size="26" font-weight="700" text-anchor="start">USDRUBF  /  Цена и центр стоимости</text>
+<text x="40.0" y="74.0" fill="#536778" font-size="16" font-weight="400" text-anchor="start">Средние значения по месяцам, руб. за доллар. Каждый дневной центр известен до открытия сессии.</text>
+<text x="60.0" y="471.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">50</text>
+<rect x="74.0" y="466.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="415.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">60</text>
+<rect x="74.0" y="410.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="359.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">70</text>
+<rect x="74.0" y="354.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="303.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">80</text>
+<rect x="74.0" y="298.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="247.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">90</text>
+<rect x="74.0" y="242.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="191.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">100</text>
+<rect x="74.0" y="186.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="60.0" y="135.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">110</text>
+<rect x="74.0" y="130.0" width="978.0" height="1.0" fill="#e0e5e9"/>
+<text x="75.0" y="495.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">2022</text>
+<text x="230.9" y="495.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">2023</text>
+<text x="438.8" y="495.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">2024</text>
+<text x="646.6" y="495.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">2025</text>
+<text x="854.5" y="495.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">2026</text>
+<rect x="655.0" y="109.0" width="26.0" height="2.0" fill="#5176b2"/>
+<text x="691.0" y="116.0" fill="#5176b2" font-size="16" font-weight="600" text-anchor="start">VWAP 120</text>
+<polyline fill="none" stroke="#5176b2" stroke-width="2" stroke-linejoin="round" points="178.9,399.9 196.2,403.3 213.6,400.0 230.9,379.2 248.2,370.8 265.5,354.9 282.9,337.8 300.2,327.4 317.5,316.6 334.8,290.9 352.1,268.2 369.5,247.7 386.8,233.6 404.1,224.1 421.4,220.8 438.8,220.9 456.1,226.5 473.4,230.5 490.7,235.1 508.0,234.6 525.4,236.5 542.7,240.0 560.0,243.8 577.3,246.3 594.6,245.0 612.0,239.7 629.3,217.8 646.6,203.2 663.9,193.5 681.2,202.0 698.6,216.4 715.9,231.5 733.2,253.9 750.5,270.8 767.9,284.7 785.2,290.4 802.5,291.9 819.8,292.3 837.1,293.5 854.5,294.8 871.8,297.8 889.1,301.4 906.4,302.9 923.8,308.2 941.1,314.7 958.4,316.4 975.7,313.0 993.0,307.8 1010.4,296.6 1027.7,283.9 1045.0,278.2"/>
+<rect x="280.0" y="109.0" width="26.0" height="2.0" fill="#bf5729"/>
+<text x="316.0" y="116.0" fill="#bf5729" font-size="16" font-weight="600" text-anchor="start">VWAP 20</text>
+<polyline fill="none" stroke="#bf5729" stroke-width="2" stroke-linejoin="round" points="92.3,378.0 109.6,387.5 127.0,408.8 144.3,396.0 161.6,396.7 178.9,413.2 196.2,401.4 213.6,389.5 230.9,355.6 248.2,348.5 265.5,326.0 282.9,303.6 300.2,300.6 317.5,290.1 334.8,251.3 352.1,220.8 369.5,208.8 386.8,198.8 404.1,223.9 421.4,239.8 438.8,240.3 456.1,241.1 473.4,231.6 490.7,227.2 508.0,229.9 525.4,248.1 542.7,258.5 560.0,256.9 577.3,243.2 594.6,219.4 612.0,197.4 629.3,164.0 646.6,170.9 663.9,197.2 681.2,245.8 698.6,265.2 715.9,283.7 733.2,300.2 750.5,305.1 767.9,297.5 785.2,286.7 802.5,285.1 819.8,294.0 837.1,304.6 854.5,305.3 871.8,314.7 889.1,304.8 906.4,298.6 923.8,327.8 941.1,339.1 958.4,315.9 975.7,290.1 993.0,268.8 1010.4,274.7 1027.7,287.1 1045.0,282.2"/>
+<rect x="75.0" y="109.0" width="26.0" height="3.0" fill="#172f44"/>
+<text x="111.0" y="116.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="start">Закрытие D1</text>
+<polyline fill="none" stroke="#172f44" stroke-width="3" stroke-linejoin="round" points="75.0,336.7 92.3,381.3 109.6,405.9 127.0,403.1 144.3,393.4 161.6,402.0 178.9,403.5 196.2,403.1 213.6,374.9 230.9,355.6 248.2,335.8 265.5,318.5 282.9,291.4 300.2,301.5 317.5,275.7 334.8,238.9 352.1,212.1 369.5,204.6 386.8,203.5 404.1,239.3 421.4,235.8 438.8,245.3 456.1,232.8 473.4,230.9 490.7,224.9 508.0,237.8 525.4,256.1 542.7,254.9 560.0,250.8 577.3,235.9 594.6,207.9 612.0,180.6 629.3,168.8 646.6,176.2 663.9,222.7 681.2,258.4 698.6,271.6 715.9,293.7 733.2,303.9 750.5,303.1 767.9,296.6 785.2,280.5 802.5,292.6 819.8,296.4 837.1,306.3 854.5,310.7 871.8,314.7 889.1,295.4 906.4,316.9 923.8,338.0 941.1,331.0 958.4,309.2 975.7,277.1 993.0,270.3 1010.4,280.6 1027.7,285.4 1045.0,281.6"/>
+<rect x="470.0" y="109.0" width="26.0" height="4.0" fill="#007c74"/>
+<text x="506.0" y="116.0" fill="#007c74" font-size="16" font-weight="600" text-anchor="start">VWAP 60</text>
+<polyline fill="none" stroke="#007c74" stroke-width="4" stroke-linejoin="round" points="127.0,393.5 144.3,398.0 161.6,400.5 178.9,405.0 196.2,407.0 213.6,399.5 230.9,365.4 248.2,357.4 265.5,341.6 282.9,322.6 300.2,309.0 317.5,297.9 334.8,273.4 352.1,245.5 369.5,224.1 386.8,207.9 404.1,210.0 421.4,221.8 438.8,236.4 456.1,240.3 473.4,237.7 490.7,232.8 508.0,229.3 525.4,235.4 542.7,247.9 560.0,256.3 577.3,252.9 594.6,239.6 612.0,219.0 629.3,187.4 646.6,172.5 663.9,177.3 681.2,214.2 698.6,244.0 715.9,265.4 733.2,282.2 750.5,297.0 767.9,300.9 785.2,294.6 802.5,287.4 819.8,287.0 837.1,295.1 854.5,302.1 871.8,308.3 889.1,307.6 906.4,303.1 923.8,307.5 941.1,321.8 958.4,326.7 975.7,311.4 993.0,284.9 1010.4,272.5 1027.7,279.1 1045.0,283.9"/>
+<text x="40.0" y="543.0" fill="#172f44" font-size="18" font-weight="600" text-anchor="start">Направление VWAP 60 за пять дат  /  число сессий</text>
+<rect x="672.0" y="531.0" width="12.0" height="12.0" fill="#5176b2"/>
+<text x="690.0" y="543.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Вниз</text>
+<rect x="800.0" y="531.0" width="12.0" height="12.0" fill="#007c74"/>
+<text x="818.0" y="543.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Стабильно</text>
+<rect x="928.0" y="531.0" width="12.0" height="12.0" fill="#bf5729"/>
+<text x="946.0" y="543.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Вверх</text>
+<text x="40.0" y="580.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="start">2022</text>
+<rect x="90.0" y="566.0" width="112.2" height="19.0" fill="#5176b2"/>
+<text x="147.1" y="580.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">13</text>
+<rect x="204.2" y="566.0" width="692.2" height="19.0" fill="#007c74"/>
+<text x="551.3" y="580.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">79</text>
+<rect x="898.4" y="566.0" width="138.6" height="19.0" fill="#bf5729"/>
+<text x="968.7" y="580.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">16</text>
+<text x="40.0" y="606.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="start">2023</text>
+<rect x="90.0" y="592.0" width="128.8" height="19.0" fill="#5176b2"/>
+<text x="155.4" y="606.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">35</text>
+<rect x="220.8" y="592.0" width="128.8" height="19.0" fill="#007c74"/>
+<text x="286.2" y="606.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">35</text>
+<rect x="351.5" y="592.0" width="685.5" height="19.0" fill="#bf5729"/>
+<text x="695.3" y="606.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">184</text>
+<text x="40.0" y="632.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="start">2024</text>
+<rect x="90.0" y="618.0" width="205.6" height="19.0" fill="#5176b2"/>
+<text x="193.8" y="632.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">56</text>
+<rect x="297.6" y="618.0" width="357.6" height="19.0" fill="#007c74"/>
+<text x="477.4" y="632.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">97</text>
+<rect x="657.2" y="618.0" width="379.8" height="19.0" fill="#bf5729"/>
+<text x="848.1" y="632.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">103</text>
+<text x="40.0" y="658.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="start">2025</text>
+<rect x="90.0" y="644.0" width="487.4" height="19.0" fill="#5176b2"/>
+<text x="334.7" y="658.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">131</text>
+<rect x="579.4" y="644.0" width="334.3" height="19.0" fill="#007c74"/>
+<text x="747.6" y="658.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">90</text>
+<rect x="915.7" y="644.0" width="121.3" height="19.0" fill="#bf5729"/>
+<text x="977.4" y="658.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">33</text>
+<text x="40.0" y="684.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="start">2026</text>
+<rect x="90.0" y="670.0" width="282.7" height="19.0" fill="#5176b2"/>
+<text x="232.3" y="684.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">87</text>
+<rect x="374.7" y="670.0" width="413.6" height="19.0" fill="#007c74"/>
+<text x="582.5" y="684.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">127</text>
+<rect x="790.3" y="670.0" width="246.7" height="19.0" fill="#bf5729"/>
+<text x="914.6" y="684.0" fill="white" font-size="13" font-weight="600" text-anchor="middle">76</text>
+<text x="40.0" y="721.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">В 2022 году первые 65 дат отведены на расчёт показателей. Декабрь 2026 года учтён по 28 декабря.</text>
+</g></svg>

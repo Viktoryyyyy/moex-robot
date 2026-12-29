@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,DejaVu Sans,sans-serif">
+<text x="40.0" y="46.0" fill="#172f44" font-size="26" font-weight="700" text-anchor="start">Эффект меняет знак при смене центра</text>
+<text x="40.0" y="74.0" fill="#536778" font-size="16" font-weight="400" text-anchor="start">Точки — оценки в проверочных окнах. Отрезки — 95% блочные интервалы до поправки. Справа от нуля лучше для фильтра.</text>
+<text x="40.0" y="134.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="start">Центр</text>
+<text x="455.0" y="134.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="middle">Разница вероятностей, п. п.</text>
+<rect x="455.0" y="155.0" width="1.0" height="246.0" fill="#536778"/>
+<text x="40.0" y="184.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="start">VWAP 60</text>
+<rect x="290.0" y="178.0" width="210.0" height="4.0" fill="#007c74"/>
+<circle cx="396.1" cy="180" r="6" fill="#007c74"/>
+<text x="281.0" y="185.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">-35,7</text>
+<text x="40.0" y="234.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">VWAP 20</text>
+<rect x="354.8" y="228.0" width="182.7" height="4.0" fill="#5176b2"/>
+<circle cx="450.9" cy="230" r="6" fill="#5176b2"/>
+<text x="281.0" y="235.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">-2,5</text>
+<text x="40.0" y="284.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">VWAP 120</text>
+<rect x="290.0" y="278.0" width="100.9" height="4.0" fill="#5176b2"/>
+<circle cx="323.0" cy="280" r="6" fill="#5176b2"/>
+<text x="281.0" y="285.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">-80,0</text>
+<text x="40.0" y="334.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">Медиана 60</text>
+<circle cx="455.0" cy="330" r="6" fill="#5176b2"/>
+<text x="281.0" y="335.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">+0,0</text>
+<text x="40.0" y="384.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">Макс. объём 60</text>
+<rect x="478.6" y="378.0" width="100.2" height="4.0" fill="#5176b2"/>
+<circle cx="528.3" cy="380" r="6" fill="#5176b2"/>
+<text x="281.0" y="385.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">+44,4</text>
+<text x="290.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">-100</text>
+<text x="455.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<text x="620.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">100</text>
+<text x="860.0" y="134.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="middle">Прирост на событие, R</text>
+<rect x="860.0" y="155.0" width="1.0" height="246.0" fill="#536778"/>
+<rect x="789.9" y="178.0" width="86.4" height="4.0" fill="#007c74"/>
+<circle cx="844.8" cy="180" r="6" fill="#007c74"/>
+<text x="686.0" y="185.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">-0,051</text>
+<rect x="858.9" y="228.0" width="71.0" height="4.0" fill="#5176b2"/>
+<circle cx="889.4" cy="230" r="6" fill="#5176b2"/>
+<text x="686.0" y="235.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">+0,098</text>
+<rect x="711.1" y="278.0" width="148.9" height="4.0" fill="#5176b2"/>
+<circle cx="812.3" cy="280" r="6" fill="#5176b2"/>
+<text x="686.0" y="285.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">-0,159</text>
+<rect x="818.3" y="328.0" width="189.0" height="4.0" fill="#5176b2"/>
+<circle cx="887.3" cy="330" r="6" fill="#5176b2"/>
+<text x="686.0" y="335.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">+0,091</text>
+<rect x="860.0" y="378.0" width="83.6" height="4.0" fill="#5176b2"/>
+<circle cx="899.0" cy="380" r="6" fill="#5176b2"/>
+<text x="686.0" y="385.0" fill="#172f44" font-size="14" font-weight="600" text-anchor="end">+0,130</text>
+<text x="695.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">-0,55</text>
+<text x="860.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<text x="1025.0" y="428.0" fill="#536778" font-size="14" font-weight="400" text-anchor="middle">0,55</text>
+<text x="40.0" y="468.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Слева — вероятность достичь центра раньше дальней границы при стабильном центре минус та же доля при движении вслед.</text>
+<text x="40.0" y="495.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Справа — результат с фильтром минус база на исходное событие, включая нули при пропуске.</text>
+<text x="40.0" y="522.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">По медиане одна дата в группе движения вслед. Интервал для разницы не оценивается. В каждой модели менее 30 сделок.</text>
+</g></svg>
