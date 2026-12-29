@@ -185,11 +185,18 @@ class Profile:
     def stats(self, v, end):
         a = v.loc[v.result != 0]
         passed = a.loc[a.result == 1]
-        speed = self.w / (5*(passed.end - passed.entry))
+        # Exit after two outside closes is the fixed class rule. Acceptance
+        # additionally requires a third contiguous close on that same side.
+        exit_speed = self.w / (5*(passed.end - passed.entry))
+        accepted = passed.loc[passed.accept == 1]
+        confirm_minutes = 5*(accepted.end + 1 - accepted.entry)
+        speed = self.w / confirm_minutes
         q = np.quantile(a.dwell*5, [.25,.5,.75]) if len(a) else [np.nan]*3
         row = dict(visits=len(v), resolved=len(a), censored=len(v)-len(a),
                    evidence='n>=30' if len(a)>=30 else 'insufficient', q25_min=q[0], median_min=q[1], q75_min=q[2],
-                   pass_rub_min=speed.median() if len(speed) else np.nan,
+                   exit2_n=len(passed), exit2_rub_min=exit_speed.median() if len(exit_speed) else np.nan,
+                   pass_n=len(accepted), pass_rub_min=speed.median() if len(speed) else np.nan,
+                   confirmed_30=(confirm_minutes <= 30).sum(),
                    held=(a.dwell >= 4).mean(), fast=((a.result == 1) & (a.end-a.entry <= 6)).mean())
 
         def rate(name, sample, success):

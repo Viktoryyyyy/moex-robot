@@ -63,6 +63,20 @@ class ZoneTests(unittest.TestCase):
         cont[6] = False
         self.assertEqual(episodes(c,day,cont).iloc[0].result,0)
 
+    def test_speed_uses_third_close_and_only_confirmed_passages(self):
+        for tail,accepted in [([82.95],1),([82.60],0),([],0)]:
+            x = admit(bars([82.1]*3+[82.45,82.85,82.90]+tail),'USDRUBF')
+            p = Profile(x,.50)
+            row = p.stats(p.events.loc[p.events.k==0],1)
+            self.assertEqual(row['exit2_n'],1)
+            self.assertAlmostEqual(row['exit2_rub_min'],.50/10)
+            self.assertEqual(row['pass_n'],accepted)
+            self.assertEqual(row['confirmed_30'],accepted)
+            if accepted:
+                self.assertAlmostEqual(row['pass_rub_min'],.50/15)
+            else:
+                self.assertTrue(np.isnan(row['pass_rub_min']))
+
     def test_no_one_bar_reentry_or_false_passage(self):
         c = np.array([-1,-1,-1,0,1,0,-1,-1,0])
         e = episodes(c,np.zeros(len(c),int),np.ones(len(c),bool))
