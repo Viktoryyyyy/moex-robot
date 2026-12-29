@@ -121,7 +121,7 @@ def bundle(root, old, public):
             manifest[m + '_' + label] = dict(rows=len(table), sha256=sha(raw))
             (root / (m + '_' + label + '.csv')).write_bytes(raw)
     write(pd.DataFrame(report), public / 'coverage.csv')
-    (public / 'inputs.json').write_text(json.dumps(manifest, indent=2, sort_keys=True)+'\n', encoding='utf8')
+    (public / 'inputs.json').write_text(json.dumps(manifest, indent=2, sort_keys=True)+'\n', encoding='utf8', newline='\n')
     return bars['fo'], bars['fx'], histories['fo']
 
 

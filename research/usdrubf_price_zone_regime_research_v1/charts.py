@@ -114,14 +114,14 @@ def main(root,out):
     z = read('transitions').query('window==60').set_index(['source','target'])
     for i,k in enumerate(LABEL):
         g.text(648,245+i*60,NAMES[i],14,INK,500,'end')
-        g.text(696+i*76,196,NAMES[i][:6],12,INK,500,'middle')
+        g.text(696+i*76,196,['Пусто','Мало','Смеш.','Баланс','Реакция','Транзит'][i],12,INK,500,'middle')
         g.box(658+i*76,204,74,6,COLORS[i])
         for j,v in enumerate(LABEL):
             r = z.loc[(k,v),'rate']
             empty = z.loc[k]['count'].sum()==0
             g.box(658+j*76,213+i*60,74,58,TEAL if r>.5 else '#c1e4dc' if r>.15 else '#f0f4f6')
             g.text(696+j*76,248+i*60,'—' if empty else f'{100*r:.1f}',15,'white' if r>.5 else INK,500,'middle')
-    g.text(38,659,'Каждое закрытие фьючерса отнесено к карте, известной до начала его сессии. Окно 60 дат.',15)
+    g.text(38,659,'Последнее закрытие каждой даты отнесено к карте, известной до начала сессии. Окно 60 дат.',15)
     g.text(38,684,'Строка без переходов отмечена прочерком. Объём старого спота не используется.',15)
     g.save(out/'context.svg')
 

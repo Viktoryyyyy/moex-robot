@@ -102,6 +102,7 @@ class Profile:
         self.contiguous = b.ts.diff().eq(pd.Timedelta(minutes=5)).to_numpy() & np.r_[False, np.diff(self.day)==0]
         self.events = e = episodes(c, self.day, self.contiguous)
         self.volume_ok = bool(b.valid.all())
+        self.bad = np.r_[0, (~b.valid).groupby(b.date).sum().cumsum().to_numpy()]
         self.cum = {}
         shape = self.nd, len(self.ks)
 
@@ -115,8 +116,8 @@ class Profile:
         add('days', *self._presence(a), 1)
         self.last = np.maximum.accumulate(np.where(a, np.arange(self.nd)[:, None], -1), axis=0)
         # Restrict rounded VWAP to feasible range only within verified precision.
-        vol = b.volume.to_numpy() if self.volume_ok else np.zeros(len(b))
-        v = b.vwap.clip(lower=b.low, upper=b.high) if self.volume_ok else b.close
+        vol = b.volume.where(b.valid,0).to_numpy()
+        v = b.vwap.clip(lower=b.low, upper=b.high).where(b.valid,b.close)
         add('vol', self.day, cell(v.to_numpy(), width), vol)
         add('typ', self.day, cell(((b.high+b.low+b.close)/3).to_numpy(), width), vol)
         add('visits', e.day, e.k, 1)
@@ -134,6 +135,9 @@ class Profile:
         if not 0 <= start < end <= self.nd:
             raise ValueError('bounds')
         z = {key: arr[end]-arr[start] for key, arr in self.cum.items()}
+        if self.bad[end] != self.bad[start]:
+            z['vol'] = np.zeros_like(z['vol'])
+            z['typ'] = np.zeros_like(z['typ'])
         z['class'] = classify(*(z[k] for k in ('bars','vol','days','n','hold','cross','fast')))
         z['age'] = np.where(z['days'], end-1-self.last[end-1], -1)
         return z
