@@ -121,7 +121,7 @@ def entry(m,q):
 
 
 def deadline(date):
-    short = pd.Timestamp(date).dayofweek>=5 or date in ('2026-03-20','2026-11-04')
+    short = pd.Timestamp(date).day_of_week>=5 or date in ('2026-03-20','2026-11-04')
     return np.datetime64(date+('T18:35' if short else 'T23:35'))
 
 
