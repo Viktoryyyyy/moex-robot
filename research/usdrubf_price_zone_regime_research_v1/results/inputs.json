@@ -1,0 +1,150 @@
+{
+  "base": {
+    "tradestats.csv": "9b68fb158b5350d4a2a91c6add1113bca79f816ff25e1afcdd01e34c25474259",
+    "tradestats_extension.csv": "f2f5a97b335efe1e16f976bd9ebfd15560d61c926eb60683c86d8cb987905a9e"
+  },
+  "files": {
+    "cets2020": {
+      "end": "2020-12-31",
+      "rows": 250,
+      "sha256_csv": "78a05eb39b9b315145a241b45046bd4dc1cb70a278d0c6c030f2761832d23e75",
+      "start": "2020-01-01"
+    },
+    "cets2021": {
+      "end": "2021-12-31",
+      "rows": 255,
+      "sha256_csv": "b7bf48910d289ce40ead124f95e38dc4723237d414dc2694aecdcc81937ed157",
+      "start": "2021-01-01"
+    },
+    "cets2022": {
+      "end": "2022-12-31",
+      "rows": 252,
+      "sha256_csv": "de621830e976d04ef884f88a6dad49f0dc17d7fbf15ffc90bd8435927f875856",
+      "start": "2022-01-01"
+    },
+    "cets2023": {
+      "end": "2023-12-31",
+      "rows": 254,
+      "sha256_csv": "3bb276096c6346c93e54f14be1023aec591d6707ef510cbbe4acacd8e7a19b14",
+      "start": "2023-01-01"
+    },
+    "cets2024": {
+      "end": "2024-06-11",
+      "rows": 112,
+      "sha256_csv": "2d500975e855d55635cc6b22c23ad289c9ec89678ad73024d377eac416324f59",
+      "start": "2024-01-01"
+    },
+    "fo2022": {
+      "end": "2022-12-31",
+      "rows": 23373,
+      "sha256_csv": "73fffb37873ff41eb28adfb7c67a18981039e4885f6778a7f31f0662d4dbdabc",
+      "start": "2022-04-26"
+    },
+    "fo2023": {
+      "end": "2023-12-31",
+      "rows": 42746,
+      "sha256_csv": "77e91dc1a201f48a52ae925cc564295d23dd0c3b55927b1539cd2c66eaef5e00",
+      "start": "2023-01-01"
+    },
+    "fo2024": {
+      "end": "2024-12-31",
+      "rows": 42162,
+      "sha256_csv": "ae7f5059a89c6acfcfd0ec460e1458182cef989940dfa77c9a8f52fb91fc4881",
+      "start": "2024-01-01"
+    },
+    "fo2025": {
+      "end": "2025-12-31",
+      "rows": 43932,
+      "sha256_csv": "75812926872d2069d7711c8fdc5ed756698e046d81e72d1ad60f781653e1fcee",
+      "start": "2025-01-01"
+    },
+    "fo2026": {
+      "end": "2026-12-28",
+      "rows": 51109,
+      "sha256_csv": "94e7222bb401e2ff1a229b55b28fb035104e48621f1bd6bad0ecf96743949538",
+      "start": "2026-01-01"
+    },
+    "fx2020": {
+      "end": "2020-12-31",
+      "rows": 41500,
+      "sha256_csv": "3d699d687be87d131fe6d136025b1657e844065011f57bfd898a2ed479d83b7b",
+      "start": "2020-01-01"
+    },
+    "fx2021": {
+      "end": "2021-12-31",
+      "rows": 50106,
+      "sha256_csv": "dcd0bc6b20440d9e533e3cd63467583ed4b2591ed8660473c09a0695f3c77fcd",
+      "start": "2021-01-01"
+    },
+    "fx2022": {
+      "end": "2022-12-31",
+      "rows": 33756,
+      "sha256_csv": "8c5910c63f9adfa020971cd560183c4d20fdffe24422e7e87e241d0fb9bcb8ca",
+      "start": "2022-01-01"
+    },
+    "fx2023": {
+      "end": "2023-12-31",
+      "rows": 36545,
+      "sha256_csv": "f86cef886abe53f227482702f063e80d585d024a8d474378e22a22d37f025b50",
+      "start": "2023-01-01"
+    },
+    "fx2024": {
+      "end": "2024-06-11",
+      "rows": 15954,
+      "sha256_csv": "ecfd09f7451e4e16e390d2e2b8812b8dccb33f8aea2b4fb0b32b122793b80119",
+      "start": "2024-01-01"
+    },
+    "rfud2022": {
+      "end": "2022-12-31",
+      "rows": 173,
+      "sha256_csv": "e9c62f9b36190de17da128a48d0d0e0bbcf58542c9b34bb7a6682f29dab1c397",
+      "start": "2022-04-26"
+    },
+    "rfud2023": {
+      "end": "2023-12-31",
+      "rows": 254,
+      "sha256_csv": "62b6b7a4deb743979057a913e08743a312b9a39977708a9578f985899f8391ca",
+      "start": "2023-01-01"
+    },
+    "rfud2024": {
+      "end": "2024-12-31",
+      "rows": 256,
+      "sha256_csv": "9efeb4ffd6d5e933b99e8dbdb8af9291ff86007e2c423cb223fd4480885a37d5",
+      "start": "2024-01-01"
+    },
+    "rfud2025": {
+      "end": "2025-12-31",
+      "rows": 254,
+      "sha256_csv": "88f5ceab09b66de00089360b3ff945036a3a5278b9e4a271fe5efd598f125b34",
+      "start": "2025-01-01"
+    },
+    "rfud2026": {
+      "end": "2026-12-28",
+      "rows": 251,
+      "sha256_csv": "09d0f70f1ed61dcf948821339a3e7745532513712a1a5b1912f5d6342ba7d6f6",
+      "start": "2026-01-01"
+    }
+  },
+  "fo_D1": {
+    "rows": 1227,
+    "sha256": "048b097d1bb8edc4afae95796c49b46a15097a0ebe049f7eceff894abb271dfb"
+  },
+  "fo_W1": {
+    "rows": 245,
+    "sha256": "ba31ce2b74d6e3ff22c57052510d3a46a570402590d77e37d22fcb8a172fb4b9"
+  },
+  "fx_D1": {
+    "rows": 1123,
+    "sha256": "962a3cd76f78852308deec4bcea0f25e7e43d7e1fc85f3a7b81e70d075a29c30"
+  },
+  "fx_W1": {
+    "rows": 233,
+    "sha256": "47db1cd0e125ee20abcc05c4caeaf71a9be068e625f56ad5d3ed42815de5eae2"
+  },
+  "paths": {
+    "cets": "/iss/history/engines/currency/markets/selt/boards/CETS/securities/USD000UTSTOM.json",
+    "fo": "/iss/datashop/algopack/fo/tradestats/USDRUBF.json",
+    "fx": "/iss/datashop/algopack/fx/tradestats/USD000UTSTOM.json",
+    "rfud": "/iss/history/engines/futures/markets/forts/securities/USDRUBF.json"
+  }
+}

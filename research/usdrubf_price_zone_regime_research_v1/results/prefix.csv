@@ -1,0 +1,7 @@
+cutoff_exclusive,prior_bars,prior_dates,closed,ema_identical,map_identical
+2024-01-01,66119,427,9,True,True
+2025-01-01,108281,683,23,True,True
+2026-01-01,152213,937,33,True,True
+2026-07-01,173886,1060,39,True,True
+2026-10-01,188557,1142,42,True,True
+2026-12-28,203120,1226,48,True,True

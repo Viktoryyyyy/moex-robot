@@ -1,0 +1,12 @@
+{
+  "orders": 66,
+  "closed": 48,
+  "engine": "f8fd688561d3e561ef16d698db2b2df74288bb78673d6e0746ef63ac21c7d962",
+  "data": "7babf67655d834e4d45e766475a60238ff15a6df1b713dfaeae8a6ada2cddcc0",
+  "exact_execution": true,
+  "marked_end_excluded": 1,
+  "trades_sha256": "4bf8265616fa4bc98b28e908d04e914b0811aaef41e2a93a97222129e4205737",
+  "signals_sha256": "1cbac81d8c51d55a4f9830af3efc79a916d0a7298a8a26f4c0fe9dec8343c9de",
+  "ema_orders_sha256": "b4ae69589006062a2ccd165b007e9c592a7411c20b5847e83ae282b4c88a5370",
+  "protocol_sha256": "f9c03b8d6a8b3112c945a3b9ffb2828cadf85b0c8637c87a99a24c6013538cd3"
+}

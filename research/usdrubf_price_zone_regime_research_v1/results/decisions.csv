@@ -1,0 +1,5 @@
+rule,base,verdict,sample,windows,final,stress,robust,interval,widths,dd,beats
+H1,B1,REJECT,True,False,True,False,False,False,False,True,True
+H2,B2,INSUFFICIENT_EVIDENCE,False,False,False,False,False,False,False,False,False
+H2R,B2,INSUFFICIENT_EVIDENCE,False,False,False,False,False,False,False,False,False
+H3,EMA,INSUFFICIENT_EVIDENCE,False,True,False,True,True,True,True,True,True
