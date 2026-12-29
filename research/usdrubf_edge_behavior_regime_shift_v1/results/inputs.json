@@ -1,0 +1,85 @@
+{
+  "project": "MOEX_Bot",
+  "ref592": "56d91a7682c90673f079bc638b38d0ce886a19c8",
+  "pins592": {
+    "README.md": "7b06eb478b42d1c97ee39f221ae433f7d1ad97bc98e1960143bba1a642cfd775",
+    "PROTOCOL.md": "1194d3a8e21c04445926ed55c58b5b4e94eeef9e9e1dd2d57557c1a9e9b5890b",
+    "bridge591.py": "18de93eefdc3abcc9aded43ab6e6708993ef2a4641abdc0484898272a279da9a",
+    "paths591.py": "2719592ac9d1e0dbeffc8cc5fb17d3b96197befb1d84bd29dd287ce57943d18b",
+    "detector591.py": "a6e656b7be2fabbd48d583e9a975b85723fbf343304fb6df02b5e5b213424fd4",
+    "execution591.py": "b69ad31de36925ba7344e00133e5f06425f81c688bf0be58d5b166405c709ef9",
+    "results/inputs.json": "dc7cca83901226124f08e2b44ab6f28e7a9c2113cf66b48d5be5a730be2ced5c",
+    "results/frozen.csv": "38df1999d36c43f626abf179ac4f9d87c6df9a24d9d9ab2c7e45a030287229c2",
+    "results/performance.csv": "8e0ded6e8772486e68066b23ea06f7df9b5d92b5b975db6ad7dfe8fe3ede3818",
+    "results/coverage.csv": "a8117112a96674cf796f169055ebff4549f92295a2604fe30a7e01652e0b799b"
+  },
+  "upstream": {
+    "project": "MOEX_Bot",
+    "ref586": "431e0e61ef2baf9b85a6c7f4929d50e48da52ed1",
+    "ref588": "f853c29a2c2ff5fd5b22d5c647f71382cb1616be",
+    "protocol_sha256": "04c898681296ed8a06919071619f5218791d83e8b8f7ada19f3ecccee517b013",
+    "minutes": {
+      "route": "/iss/engines/futures/markets/forts/boards/RFUD/securities/USDRUBF/candles.json",
+      "windows": 768,
+      "invalid_windows": 0,
+      "sha256_jsonl": "3add5b7dc20786750eab6bc5df4dcd39971bff9e78f7072ce285a05f7894a895"
+    },
+    "pins588": {
+      "centers587.py": "ecd526f642a083ea787a88fb5ea639509e6a48d98104a394c93ceecfcecea501",
+      "paths587.py": "03c487a2a07a4916cd19b12521ed4d23a4fb9305496253430b246c73390657db",
+      "results/coverage.csv": "607b97c6c961893f055c9f4c61e96723e67b3aa112a15499be9c890fb8b4216a",
+      "results/audit.csv": "32949f4b484ffd24c68d505650d338882e393aee123a37ba7d1fb4101d03f00f"
+    },
+    "pins586": {
+      "results/inputs.json": "7a3381077ef324a194929a28299fec40f3f917de0b39263ff24fc653df12fd70",
+      "inputs.py": "e8394c7bbfdb6349cb8e339291c5b9a363393f929cb7b92cfe15bfd8a070bf1f",
+      "acquire.py": "3d610041e02668e14bd8443cc250dfa6c26ddcaf161bd16129448b9cd7cf5270",
+      "frozen.py": "9626545ec2d7c7134c52091ec062ef93123d9c1cd0dbb52d848da8f5bf755be8"
+    },
+    "d1": {
+      "rows": 1227,
+      "sha256": "048b097d1bb8edc4afae95796c49b46a15097a0ebe049f7eceff894abb271dfb"
+    },
+    "base582": {
+      "tradestats.csv": "9b68fb158b5350d4a2a91c6add1113bca79f816ff25e1afcdd01e34c25474259",
+      "tradestats_extension.csv": "f2f5a97b335efe1e16f976bd9ebfd15560d61c926eb60683c86d8cb987905a9e"
+    },
+    "sources": {
+      "fo": "/iss/datashop/algopack/fo/tradestats/USDRUBF.json",
+      "rfud": "/iss/history/engines/futures/markets/forts/securities/USDRUBF.json"
+    },
+    "spot_context_only": {
+      "rows": 1123,
+      "sha256": "962a3cd76f78852308deec4bcea0f25e7e43d7e1fc85f3a7b81e70d075a29c30"
+    },
+    "ref590": "ac528275901774e1e87883df6fab5fbe79cdd1b1",
+    "pins590": {
+      "detector589.py": "c355ea096022a6e0c576f22aa04ca9fe362794d9657c1bcb58fdaa5ede77baa1",
+      "diagnostics589.py": "ed8b7ae0bf09125ebb3e69b4f11d44771148abc86b596855fc489bf83fe1774c",
+      "execution589.py": "e1b7084f46e1f6e66ada06ac6b2f2e1cf830a2385a3db42671834c1bf518dfb9",
+      "maps589.py": "bd4c485b1e0a74e6ad4c657d018b8d169eb2e898dd45c73a7debba256c1987b6",
+      "minutes589.py": "ab971bd24007d8f04a7c80b81de0543031bf7f799e6215e3022a222aea80f405",
+      "replay589.py": "02f3bf1d069a867b6b7c7187fb467319cb0643bc000116f2639affca001317f7",
+      "sources589.py": "d03a5230377f9eff6cc521de1fb0c11085c823b49918b3b8688115ad8f850eaf",
+      "stats589.py": "2154edfb8b460c8d41b102cd335847f47b1e0fdd4ba7b6734f8e6098bffcb8b8",
+      "PROTOCOL.md": "04c898681296ed8a06919071619f5218791d83e8b8f7ada19f3ecccee517b013",
+      "README.md": "55ffbbc5173cc1cdf564c181d01d488382b000f87f06636094da67ed6b92715d",
+      "results/inputs.json": "7aceccd2ae6853be17852095f3bc9d04970b611d615bf9365455e114eb720529"
+    },
+    "protocol591": "1194d3a8e21c04445926ed55c58b5b4e94eeef9e9e1dd2d57557c1a9e9b5890b",
+    "gaps590": "8518a6c3af70238ec6d920efaa68b1a45f640fb5bf476d3f4ff501ae10f23b18",
+    "coverage590": "fb7ad41918fe181994fd3a422dca396e769d5d39de405df635bbced7466f7606",
+    "dates": 1227,
+    "bars": 203322,
+    "start": "2022-04-26",
+    "end": "2026-12-28"
+  },
+  "protocol": "4576e091bd27b0f0d203facb5a5c39c0de1224675c3b484d33aeaf60acce8c42",
+  "maps": "46b9c6fc3695a5dd32fbafd084ecd823c9b6ac75c06cc0ca5ac87d523a98283c",
+  "events": "848df81ccae3a58a5d301a501c4d5876758b74814793e7fb22dee73f282b2ff0",
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "3.0.1"
+  ]
+}
