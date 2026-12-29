@@ -1,0 +1,40 @@
+{
+  "project": "MOEX_Bot",
+  "ref586": "431e0e61ef2baf9b85a6c7f4929d50e48da52ed1",
+  "ref588": "f853c29a2c2ff5fd5b22d5c647f71382cb1616be",
+  "protocol_sha256": "04c898681296ed8a06919071619f5218791d83e8b8f7ada19f3ecccee517b013",
+  "minutes": {
+    "route": "/iss/engines/futures/markets/forts/boards/RFUD/securities/USDRUBF/candles.json",
+    "windows": 768,
+    "invalid_windows": 0,
+    "sha256_jsonl": "3add5b7dc20786750eab6bc5df4dcd39971bff9e78f7072ce285a05f7894a895"
+  },
+  "pins588": {
+    "centers587.py": "ecd526f642a083ea787a88fb5ea639509e6a48d98104a394c93ceecfcecea501",
+    "paths587.py": "03c487a2a07a4916cd19b12521ed4d23a4fb9305496253430b246c73390657db",
+    "results/coverage.csv": "607b97c6c961893f055c9f4c61e96723e67b3aa112a15499be9c890fb8b4216a",
+    "results/audit.csv": "32949f4b484ffd24c68d505650d338882e393aee123a37ba7d1fb4101d03f00f"
+  },
+  "pins586": {
+    "results/inputs.json": "7a3381077ef324a194929a28299fec40f3f917de0b39263ff24fc653df12fd70",
+    "inputs.py": "e8394c7bbfdb6349cb8e339291c5b9a363393f929cb7b92cfe15bfd8a070bf1f",
+    "acquire.py": "3d610041e02668e14bd8443cc250dfa6c26ddcaf161bd16129448b9cd7cf5270",
+    "frozen.py": "9626545ec2d7c7134c52091ec062ef93123d9c1cd0dbb52d848da8f5bf755be8"
+  },
+  "d1": {
+    "rows": 1227,
+    "sha256": "048b097d1bb8edc4afae95796c49b46a15097a0ebe049f7eceff894abb271dfb"
+  },
+  "base582": {
+    "tradestats.csv": "9b68fb158b5350d4a2a91c6add1113bca79f816ff25e1afcdd01e34c25474259",
+    "tradestats_extension.csv": "f2f5a97b335efe1e16f976bd9ebfd15560d61c926eb60683c86d8cb987905a9e"
+  },
+  "sources": {
+    "fo": "/iss/datashop/algopack/fo/tradestats/USDRUBF.json",
+    "rfud": "/iss/history/engines/futures/markets/forts/securities/USDRUBF.json"
+  },
+  "spot_context_only": {
+    "rows": 1123,
+    "sha256": "962a3cd76f78852308deec4bcea0f25e7e43d7e1fc85f3a7b81e70d075a29c30"
+  }
+}
