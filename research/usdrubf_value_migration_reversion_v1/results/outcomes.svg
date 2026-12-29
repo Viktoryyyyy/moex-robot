@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="692" viewBox="0 0 1100 692">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,DejaVu Sans,sans-serif">
+<text x="40.0" y="46.0" fill="#172f44" font-size="26" font-weight="700" text-anchor="start">Какая граница достигнута первой</text>
+<text x="40.0" y="74.0" fill="#536778" font-size="16" font-weight="400" text-anchor="start">Число событий по горизонту от закрытия сигнала. Центр и расстояние до дальней границы заморожены.</text>
+<rect x="40.0" y="106.0" width="15.0" height="15.0" fill="#007c74"/>
+<text x="64.0" y="119.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">Сначала центр</text>
+<rect x="292.0" y="106.0" width="15.0" height="15.0" fill="#bf5729"/>
+<text x="316.0" y="119.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">Сначала ещё 1 ATR против</text>
+<rect x="650.0" y="106.0" width="15.0" height="15.0" fill="#536778"/>
+<text x="674.0" y="119.0" fill="#172f44" font-size="16" font-weight="400" text-anchor="start">Ни одной границы</text>
+<text x="40.0" y="167.0" fill="#172f44" font-size="18" font-weight="600" text-anchor="start">Вся история</text>
+<text x="1045.0" y="167.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">Доля возврата первой</text>
+<text x="40.0" y="206.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 1</text>
+<text x="153.0" y="206.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 30</text>
+<rect x="180.0" y="186.0" width="69.3" height="29.0" fill="#007c74"/>
+<text x="215.7" y="206.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">3</text>
+<rect x="251.3" y="186.0" width="116.8" height="29.0" fill="#bf5729"/>
+<text x="310.7" y="206.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">5</text>
+<rect x="370.1" y="186.0" width="520.9" height="29.0" fill="#536778"/>
+<text x="631.6" y="206.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">22</text>
+<text x="1045.0" y="206.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">10,0%</text>
+<text x="40.0" y="247.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 3</text>
+<text x="153.0" y="247.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 29</text>
+<rect x="180.0" y="227.0" width="170.1" height="29.0" fill="#007c74"/>
+<text x="266.1" y="247.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">7</text>
+<rect x="352.1" y="227.0" width="268.4" height="29.0" fill="#bf5729"/>
+<text x="487.3" y="247.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">11</text>
+<rect x="622.6" y="227.0" width="268.4" height="29.0" fill="#536778"/>
+<text x="757.8" y="247.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">11</text>
+<text x="1045.0" y="247.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">24,1%</text>
+<text x="40.0" y="288.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 5</text>
+<text x="153.0" y="288.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 29</text>
+<rect x="180.0" y="268.0" width="170.1" height="29.0" fill="#007c74"/>
+<text x="266.1" y="288.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">7</text>
+<rect x="352.1" y="268.0" width="342.2" height="29.0" fill="#bf5729"/>
+<text x="524.2" y="288.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">14</text>
+<rect x="696.3" y="268.0" width="194.7" height="29.0" fill="#536778"/>
+<text x="794.7" y="288.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">8</text>
+<text x="1045.0" y="288.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">24,1%</text>
+<text x="40.0" y="329.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 10</text>
+<text x="153.0" y="329.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 29</text>
+<rect x="180.0" y="309.0" width="243.9" height="29.0" fill="#007c74"/>
+<text x="302.9" y="329.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">10</text>
+<rect x="425.9" y="309.0" width="391.4" height="29.0" fill="#bf5729"/>
+<text x="622.6" y="329.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">16</text>
+<rect x="819.2" y="309.0" width="71.8" height="29.0" fill="#536778"/>
+<text x="856.1" y="329.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">3</text>
+<text x="1045.0" y="329.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">34,5%</text>
+<text x="40.0" y="391.0" fill="#172f44" font-size="18" font-weight="600" text-anchor="start">Проверочные окна  /  2025 — сентябрь 2026</text>
+<text x="1045.0" y="391.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">Доля возврата первой</text>
+<text x="40.0" y="430.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 1</text>
+<text x="153.0" y="430.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 11</text>
+<rect x="180.0" y="410.0" width="192.5" height="29.0" fill="#bf5729"/>
+<text x="277.2" y="430.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">3</text>
+<rect x="374.5" y="410.0" width="516.5" height="29.0" fill="#536778"/>
+<text x="633.7" y="430.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">8</text>
+<text x="1045.0" y="430.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">0,0%</text>
+<text x="40.0" y="471.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 3</text>
+<text x="153.0" y="471.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 11</text>
+<rect x="180.0" y="451.0" width="127.6" height="29.0" fill="#007c74"/>
+<text x="244.8" y="471.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">2</text>
+<rect x="309.6" y="451.0" width="257.3" height="29.0" fill="#bf5729"/>
+<text x="439.3" y="471.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">4</text>
+<rect x="568.9" y="451.0" width="322.1" height="29.0" fill="#536778"/>
+<text x="731.0" y="471.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">5</text>
+<text x="1045.0" y="471.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">18,2%</text>
+<text x="40.0" y="512.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 5</text>
+<text x="153.0" y="512.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 10</text>
+<rect x="180.0" y="492.0" width="140.6" height="29.0" fill="#007c74"/>
+<text x="251.3" y="512.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">2</text>
+<rect x="322.6" y="492.0" width="354.5" height="29.0" fill="#bf5729"/>
+<text x="500.9" y="512.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">5</text>
+<rect x="679.1" y="492.0" width="211.9" height="29.0" fill="#536778"/>
+<text x="786.1" y="512.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">3</text>
+<text x="1045.0" y="512.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">20,0%</text>
+<text x="40.0" y="553.0" fill="#172f44" font-size="15" font-weight="600" text-anchor="start">t + 10</text>
+<text x="153.0" y="553.0" fill="#536778" font-size="14" font-weight="400" text-anchor="end">n = 9</text>
+<rect x="180.0" y="533.0" width="156.4" height="29.0" fill="#007c74"/>
+<text x="259.2" y="553.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">2</text>
+<rect x="338.4" y="533.0" width="314.9" height="29.0" fill="#bf5729"/>
+<text x="496.9" y="553.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">4</text>
+<rect x="655.3" y="533.0" width="235.7" height="29.0" fill="#536778"/>
+<text x="774.2" y="553.0" fill="white" font-size="15" font-weight="600" text-anchor="middle">3</text>
+<text x="1045.0" y="553.0" fill="#172f44" font-size="16" font-weight="600" text-anchor="end">22,2%</text>
+<text x="40.0" y="609.0" fill="#172f44" font-size="17" font-weight="600" text-anchor="start">За пять сессий в проверочных окнах первым был достигнут центр в 2 случаях из 10.</text>
+<text x="40.0" y="642.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">Вся история включает завершённые межоконные события. Для проверки горизонт должен целиком лежать в одном окне.</text>
+<text x="40.0" y="667.0" fill="#536778" font-size="14" font-weight="400" text-anchor="start">В этих группах нет неоднозначных двойных касаний. Пропуски внутри дня ограничивают вывод об очередности.</text>
+</g></svg>
