@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 505" width="1100" height="505" font-family="Arial, sans-serif"><title>Проверочные окна • парный прирост</title><rect width="100%" height="100%" fill="white"/>
+<text x="35.0" y="42.0" font-size="26" fill="#182f46" text-anchor="start" font-weight="700">Что изменилось на одно событие</text>
+<text x="35.0" y="75.0" font-size="17" fill="#51677d" text-anchor="start" font-weight="400">2025  /  I полугодие и III квартал 2026     •     чистый результат в R     •     пропуски дают ноль</text>
+<text x="35.0" y="119.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">Сравнение</text>
+<text x="368.0" y="119.0" font-size="15" fill="#51677d" text-anchor="end" font-weight="400">Событий</text>
+<text x="1058.0" y="119.0" font-size="15" fill="#51677d" text-anchor="end" font-weight="400">Среднее</text>
+<path d="M455.0 134.0L455.0 406.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="455.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">-2</text>
+<path d="M555.0 134.0L555.0 406.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="555.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">-1</text>
+<path d="M655.0 134.0L655.0 406.0" stroke="#51677d" stroke-width="2"/>
+<text x="655.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">0</text>
+<path d="M755.0 134.0L755.0 406.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="755.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">1</text>
+<path d="M855.0 134.0L855.0 406.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="855.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">2</text>
+<path d="M955.0 134.0L955.0 406.0" stroke="#d9e2ec" stroke-width="1"/>
+<text x="955.0" y="426.0" font-size="15" fill="#51677d" text-anchor="middle" font-weight="400">3</text>
+<text x="35.0" y="166.0" font-size="17" fill="#182f46" text-anchor="start" font-weight="400">Дальний край − середина</text>
+<text x="365.0" y="166.0" font-size="17" fill="#182f46" text-anchor="end" font-weight="400">13</text>
+<path d="M650.2 161.0L725.7 161.0" stroke="#51677d" stroke-width="2"/>
+<path d="M660.7 161.0L714.2 161.0" stroke="#00756e" stroke-width="7"/>
+<circle cx="687.5" cy="161.0" r="6" fill="#182f46"/>
+<text x="1058.0" y="166.0" font-size="17" fill="#00756e" text-anchor="end" font-weight="700">+0,325</text>
+<text x="35.0" y="220.0" font-size="17" fill="#182f46" text-anchor="start" font-weight="400">Пробой − пропуск</text>
+<text x="365.0" y="220.0" font-size="17" fill="#182f46" text-anchor="end" font-weight="400">20</text>
+<path d="M596.1 215.0L934.1 215.0" stroke="#51677d" stroke-width="2"/>
+<path d="M620.8 215.0L845.6 215.0" stroke="#00756e" stroke-width="7"/>
+<circle cx="709.6" cy="215.0" r="6" fill="#182f46"/>
+<text x="1058.0" y="220.0" font-size="17" fill="#00756e" text-anchor="end" font-weight="700">+0,546</text>
+<text x="35.0" y="274.0" font-size="17" fill="#182f46" text-anchor="start" font-weight="400">Сжатие − все пробои</text>
+<text x="365.0" y="274.0" font-size="17" fill="#182f46" text-anchor="end" font-weight="400">20</text>
+<path d="M521.9 269.0L681.3 269.0" stroke="#51677d" stroke-width="2"/>
+<path d="M562.2 269.0L674.0 269.0" stroke="#b64029" stroke-width="7"/>
+<circle cx="630.3" cy="269.0" r="6" fill="#182f46"/>
+<text x="1058.0" y="274.0" font-size="17" fill="#b64029" text-anchor="end" font-weight="700">-0,247</text>
+<text x="35.0" y="328.0" font-size="17" fill="#182f46" text-anchor="start" font-weight="400">Новые объёмы − все отбои</text>
+<text x="365.0" y="328.0" font-size="17" fill="#182f46" text-anchor="end" font-weight="400">13</text>
+<path d="M560.9 323.0L693.7 323.0" stroke="#51677d" stroke-width="2"/>
+<path d="M586.1 323.0L673.0 323.0" stroke="#b64029" stroke-width="7"/>
+<circle cx="630.5" cy="323.0" r="6" fill="#182f46"/>
+<text x="1058.0" y="328.0" font-size="17" fill="#b64029" text-anchor="end" font-weight="700">-0,245</text>
+<text x="35.0" y="382.0" font-size="17" fill="#182f46" text-anchor="start" font-weight="400">Новые объёмы − все пробои</text>
+<text x="365.0" y="382.0" font-size="17" fill="#182f46" text-anchor="end" font-weight="400">20</text>
+<path d="M386.8 377.0L726.8 377.0" stroke="#51677d" stroke-width="2"/>
+<path d="M476.7 377.0L703.2 377.0" stroke="#b64029" stroke-width="7"/>
+<circle cx="611.5" cy="377.0" r="6" fill="#182f46"/>
+<text x="1058.0" y="382.0" font-size="17" fill="#b64029" text-anchor="end" font-weight="700">-0,435</text>
+<text x="35.0" y="475.0" font-size="15" fill="#51677d" text-anchor="start" font-weight="400">Толстая линия — 95% интервал. Тонкая — с поправкой на 10 оценок. Все скорректированные интервалы включают ноль.</text>
+</svg>
